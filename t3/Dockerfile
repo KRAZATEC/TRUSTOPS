@@ -196,6 +196,23 @@ COPY --from=migrate /work/ ./
 COPY t4/verify.py ./
 RUN mkdir /run/secrets && chown postgres /run/secrets
 USER postgres
+FROM evidence-base AS questionnaire-check
+COPY m2/008_questionnaire.* migrations/versions/
+COPY m2/check.py ./
+RUN --network=none --mount=type=tmpfs,target=/tmp <<'CHECK'
+set -eu
+python setup_lab.py init
+initdb -D /tmp/db --encoding=UTF8 --auth-host=scram-sha-256 --auth-local=trust --pwfile=/run/secrets/pg_password >/dev/null
+pg_ctl -D /tmp/db -l /tmp/log start
+createdb -h /var/run/postgresql synthetic
+alembic upgrade 007_review
+alembic upgrade head
+alembic downgrade 007_review
+alembic upgrade head
+python -u check.py
+pg_ctl -D /tmp/db stop
+rm /run/secrets/pg_password /run/secrets/api_password /run/secrets/key /run/secrets/cert /run/secrets/intake_password
+CHECK
 FROM evidence-base AS identity-check
 COPY t2/verify.py identity_checks.py
 ENV T9_FINAL=1

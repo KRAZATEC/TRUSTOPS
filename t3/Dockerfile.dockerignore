@@ -27,6 +27,8 @@
 !t8/*.cjs
 !t9/*.py
 !t9/constraints.txt
+!m2/*.py
+!m2/*.sql
 t3/private/
 t3/node_modules/
 t3/__pycache__/
