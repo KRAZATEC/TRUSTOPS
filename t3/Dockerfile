@@ -196,6 +196,10 @@ COPY --from=migrate /work/ ./
 COPY t4/verify.py ./
 RUN mkdir /run/secrets && chown postgres /run/secrets
 USER postgres
+FROM evidence-base AS questionnaire-formats
+COPY --from=candidates /opt/7.4.2 /opt/7.4.2
+COPY t7/parse_pdf.py t7/runner.py t7/fixtures.py m2/*.py ./
+RUN --network=none --mount=type=tmpfs,target=/tmp python -B formats_check.py
 FROM evidence-base AS questionnaire-check
 COPY m2/008_questionnaire.* migrations/versions/
 COPY m2/check.py ./
