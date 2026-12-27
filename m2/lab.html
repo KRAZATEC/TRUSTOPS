@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Questionnaires · TRUSTOPS Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f6;color:#152f39;font:16px/1.55 system-ui}
+header{background:#12333b;color:white;padding:18px 6%;letter-spacing:2px;font-weight:700}header span{font-size:12px;color:#9ee8d2}
+main{margin:auto;max-width:1080px;padding:30px 5%}h1,h2{line-height:1.2;overflow-wrap:anywhere}article,section{background:white;border:1px solid #d6e0e1;border-radius:14px;margin:18px 0;padding:20px;overflow-wrap:anywhere}
+button,select,input,textarea{font:inherit;padding:9px;border:1px solid #9eb2b7;border-radius:7px;background:white;color:inherit;max-width:100%;margin:5px 5px 5px 0}
+button{cursor:pointer;color:#005d52;font-weight:600}button:hover{background:#dff5ed}button.primary{background:#006455;color:white}
+label{display:block;color:#344e57;font-size:14px;font-weight:600}label>*{display:block;width:100%}textarea{min-height:74px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
+small,summary{color:#405e66}summary{cursor:pointer}#error{color:#902626}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#006455}
+</style><header>TRUSTOPS　<span>SYNTHETIC LAB</span></header>
+<main><button id="home">Questionnaires</button><button id="new" class="primary">New import</button>
+<p role="alert" id="error"></p><div id="root"></div></main>
+<script>
+const root=document.querySelector('#root'),err=document.querySelector('#error')
+function el(parent,tag,text,cls){
+ const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls
+ parent.append(e);return e
+}
+function button(p,label,fn,cls){let b=el(p,'button',label,cls);b.onclick=fn;return b}
+function field(p,name,value='',choices=null,tag='input'){
+ let l=el(p,'label',name),e=el(l,choices?'select':tag)
+ e.setAttribute('aria-label',name);if(choices)for(const opt of choices)el(e,'option',opt).value=opt
+ e.value=value;return e
+}
+function start(title){root.replaceChildren();err.textContent='';let h=el(root,'h1',title);h.tabIndex=-1;h.focus()}
+async function api(url,opts){let r=await fetch(url,opts);if(!r.ok)throw Error(r.status===409?'Revision conflict. Reopen the questionnaire.':'Invalid fixture, selection or edit.');return r.json()}
+window.onunhandledrejection=e=>{err.textContent=e.reason.message}
+async function save(data){review(await api('/write',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}))}
+async function list(){
+ let forms=await api('/forms');start('Questionnaires')
+ let filter=field(root,'Status','All',['All','needs_review','archived']),box=el(root,'div')
+ filter.onchange=()=>{box.replaceChildren();for(let [id,title,status] of forms){
+ if(filter.value!=='All'&&filter.value!==status)continue
+ let card=el(box,'article');button(card,title,async()=>review(await api('/forms/'+id)));el(card,'small',status)
+ }if(!box.children.length)el(box,'p','No questionnaires match this view.')}
+ filter.onchange()
+}
+function wizard(){
+ start('Import a questionnaire')
+ el(root,'p','Choose a generated sample below or upload the identical sample file. Only these three fixtures are accepted.')
+ for(let k of ['xlsx','csv','pdf']){
+ button(root,'Preview '+k.toUpperCase(),async()=>mapping(k,await(await fetch('/sample/'+k)).blob()))
+ let link=el(root,'a','Download '+k+' ');link.href='/sample/'+k;link.download='sample.'+k
+ }
+ let file=field(root,'Synthetic file');file.type='file';file.accept='.xlsx,.csv,.pdf'
+ file.onchange=()=>{let f=file.files[0];if(f&&f.size<=10485760)mapping(f.name.split('.').pop().toLowerCase(),f);else err.textContent='File too large.'}
+}
+async function mapping(kind,file){
+ if(!['xlsx','csv','pdf'].includes(kind))throw Error('Unsupported format')
+ let doc=await api('/preview/'+kind,{method:'POST',body:file})
+ start('Map source fields')
+ let title=field(root,'Title',kind.toUpperCase()+' assessment'),sheet=field(root,'Sheet',doc.sheets[0].name,doc.sheets.map(s=>s.name)),box=el(root,'section')
+ sheet.onchange=()=>{
+ box.replaceChildren();let rows=doc.sheets[sheet.selectedIndex].rows,headers=rows[0].cells
+ let grid=el(box,'div',undefined,'grid'),fields={}
+ for(let key of ['question','context','answer','category','id','options']){
+ let hits=Object.keys(headers).filter(c=>headers[c].toLowerCase()===key)
+ let select=field(grid,key+' column',kind==='pdf'&&key==='question'?'A':hits.length===1?hits[0]:'',['',...Object.keys(headers)])
+ for(let opt of select.options)opt.textContent=opt.value?opt.value+' · '+headers[opt.value]:'Choose column'
+ fields[key]=select
+ }
+ el(box,'h2','Source preview')
+ for(let r of rows)el(box,'pre',r.row+'   '+Object.entries(r.cells).map(([k,v])=>k+'  '+v).join('  |  '))
+ let id=crypto.randomUUID()
+ button(box,'Import questions',()=>{
+ let columns=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value]))
+ let used=Object.values(columns).filter(Boolean)
+ if(!columns.question||new Set(used).size!==used.length){err.textContent='Choose distinct columns including Question.';return}
+ return save({id,rev:0,op:'import',kind,columns,sheet:sheet.selectedIndex+1,title:title.value})
+ },'primary')
+ };sheet.onchange()
+}
+function review(d){
+ start(d.title)
+ const write=(op,extra={})=>save({id:d.id,rev:d.rev,op,...extra}),locked=d.phase==='archived'
+ el(root,'small',d.phase+' · revision '+d.rev)
+ button(root,locked?'Restore':'Archive',()=>write(locked?'restore':'archive'))
+ let history=el(root,'details');el(history,'summary','Import and edit history')
+ for(let [v,action,at,actor] of d.history){
+  el(history,'p',v+' · '+action+' · '+at+' · '+actor)
+  if(d.snapshots[v]){
+   let past=el(history,'details');el(past,'summary','Revision '+v)
+   for(let row of d.snapshots[v])el(past,'p',row.text+' · '+row.category+' · '+row.response+' · '+(row.excluded?'excluded':row.status))
+  }
+ }
+ for(let [a,b,decision,reason] of d.decisions)el(history,'p',decision+' · '+reason+' · '+a+' / '+b)
+ if(!locked)for(let [a,b] of d.pairs){
+ let box=el(root,'section');el(box,'h2','Possible duplicate')
+ for(let id of [a,b])el(box,'p',d.originals[id].text+' · '+JSON.stringify(d.originals[id].locator))
+ let reason=field(box,'Decision reason')
+ for(let decision of ['confirm','dismiss'])button(box,decision+' duplicate',()=>write('decide',{a,b,reason:reason.value,decision}))
+ }
+ let taxonomy=el(root,'datalist');taxonomy.id='taxonomy'
+ for(let name of d.categories)el(taxonomy,'option').value=name
+ d.items.forEach((q,index)=>{
+ let box=el(root,'article')
+ el(box,'small','Question '+(index+1)+' · '+(q.excluded?'excluded':q.status))
+ for(let id of q.sources)el(box,'p','Original · '+JSON.stringify(d.originals[id].locator)+' · '+d.originals[id].text)
+ let text=field(box,'Question text',q.text,null,'textarea'),grid=el(box,'div',undefined,'grid')
+ let cat=field(grid,'Category',q.category),response=field(grid,'Response',q.response,d.formats),options=field(grid,'Options (one per line)',q.options.join('\n'),null,'textarea')
+ cat.setAttribute('list','taxonomy')
+ el(box,'small','Suggested category · '+q.sources.map(id=>d.suggestions[id]).join(', '))
+ if(locked){for(let e of [text,cat,response,options])e.disabled=true;return}
+ button(box,'Save correction',()=>write('edit',{index,text:text.value,category:cat.value,response:response.value,options:options.value}),'primary')
+ button(box,q.excluded?'Include':'Exclude',()=>write('exclude',{index}))
+ if(index)button(box,'Move up',()=>write('move',{index}))
+ if(index+1<d.items.length)button(box,'Merge next',()=>write('merge',{index}))
+ let cut=field(box,'Split after character');cut.type='number';cut.min=1
+ button(box,'Split saved text',()=>write('split',{index,cut:cut.value}))
+ })
+ if(!locked){let extra=field(root,'Manual question');button(root,'Add question',()=>write('add',{index:0,text:extra.value}))}
+}
+document.querySelector('#home').onclick=list;document.querySelector('#new').onclick=wizard;list()
+</script></html>

@@ -32,3 +32,5 @@
 t3/private/
 t3/node_modules/
 t3/__pycache__/
+!m2/*.cjs
+!m2/*.html

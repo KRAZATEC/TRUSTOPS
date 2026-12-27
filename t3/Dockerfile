@@ -370,6 +370,21 @@ COPY --from=scan-services /storage.json /mail.json /postgres.json /clamav.json /
 FROM runtime AS policy-check
 COPY t9/policy_check.py ./
 RUN --network=none python -B policy_check.py
+FROM browser-base AS questionnaire-browser
+COPY --from=candidates /opt/7.4.2 /opt/7.4.2
+COPY m2/008_questionnaire.* migrations/versions/
+COPY t7/parse_pdf.py t7/runner.py t7/fixtures.py m2/*.py m2/*.html m2/*.cjs ./
+RUN --network=none --mount=type=tmpfs,target=/tmp <<'CHECK'
+set -eu
+python setup_lab.py init
+initdb -D /tmp/db --encoding=UTF8 --auth-host=scram-sha-256 --auth-local=trust --pwfile=/run/secrets/pg_password >/dev/null
+pg_ctl -D /tmp/db -l /tmp/log start
+createdb -h /var/run/postgresql synthetic
+alembic upgrade head
+python -B -u lab.py
+pg_ctl -D /tmp/db stop
+rm /run/secrets/pg_password /run/secrets/api_password /run/secrets/key /run/secrets/cert /run/secrets/intake_password
+CHECK
 FROM testdeps AS verify
 ENV LD_LIBRARY_PATH=/usr/local/lib PGHOST=127.0.0.1 ORIGIN=https://localhost:8443
 WORKDIR /work

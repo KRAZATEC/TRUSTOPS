@@ -2,6 +2,8 @@
 
 [Project audit](docs/PROJECT_STATUS.md) · [Full roadmap](docs/PRODUCT_ROADMAP.md) · [Implementation backlog](docs/IMPLEMENTATION_BACKLOG.md)
 
+[Synthetic questionnaire lab](docs/m2/STAGE_REPORT.md) · [M2.1 contract](docs/m2/v0.1.md) · [Exception scope](docs/m2/REVIEW.md)
+
 **Private PDF evidence intake and review** · Milestone 1 · **Release on hold**
 
 [Run the workspace](#run-the-workspace) · [Follow a PDF](#follow-a-pdf) · [Explore the code](#explore-the-code) · [Review the evidence](#review-the-evidence)

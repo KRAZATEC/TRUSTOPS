@@ -51,7 +51,7 @@ create table questions(
 );
 create table revisions(
  org uuid,job uuid,question uuid,n int check(n>0),body text not null check(length(trim(body)) between 1 and 8192),
- category text not null check(length(category)<=128), response text not null check(response in ('text','boolean','single','multiple','number','date')),
+ category text not null check(length(category)<=128), response text not null check(response in ('text','boolean','single','multiple','number','date','attachment','custom','unknown')),
  required boolean not null,instructions text not null check(length(instructions)<=2048),
  options jsonb not null check(jsonb_typeof(options)='array' and octet_length(options::text)<=4096),
  primary key(org,job,question,n),foreign key(org,job,question) references questions
@@ -61,8 +61,15 @@ create table duplicates(
  foreign key(org,job,a) references questions,foreign key(org,job,b) references questions
 );
 create table dispositions(
+ reason text not null check(length(trim(reason)) between 1 and 512),
  org uuid,job uuid,a uuid,b uuid,decision text not null check(decision in ('confirm','dismiss')),
  primary key(org,job,a,b),foreign key(org,job,a,b) references duplicates
+);
+create table layouts(
+ org uuid, form uuid, rev int, job uuid not null, items jsonb not null
+ check(jsonb_typeof(items)='array' and jsonb_array_length(items) between 1 and 100),
+ primary key(org,form,rev), foreign key(org,form) references forms,
+ foreign key(org,job) references results(org,job)
 );
 create table events(
  org uuid,form uuid,rev int,operation uuid not null, actor uuid not null,
@@ -73,7 +80,7 @@ create table events(
 do $$
 declare r text;
 begin
- foreach r in array array['forms','files','sources','mappings','results','questions','revisions','duplicates','dispositions','events'] loop
+ foreach r in array array['forms','files','sources','mappings','results','questions','revisions','duplicates','dispositions','events','layouts'] loop
   execute format('alter table survey.%I enable row level security',r);
   execute format('alter table survey.%I force row level security',r);
   execute format('create policy scoped on survey.%I to survey_lab,survey_writer using (trust.access(org) in (''owner'',''security_admin''))',r);
@@ -142,10 +149,23 @@ begin
      if seq is null or seq is distinct from (p->>'expected')::int then raise exception 'stale correction'; end if;
      insert into revisions values(t,s.result,q,seq+1,p->>'text',p->>'category',p->>'response',
        (p->>'required')::boolean,p->>'instructions',p->'options');
+   elsif op in ('add','split','merge','move','exclude','edit') and s.phase='needs_review' then
+     if exists(select 1 from jsonb_array_elements(p->'items') el
+       where nullif(trim(el->>'text'),'') is null or length(el->>'text')>8192
+         or el->>'id' is null or jsonb_typeof(el->'sources') is distinct from 'array')
+       or (select count(distinct (el->>'id')::uuid) from jsonb_array_elements(p->'items') el)
+          <>jsonb_array_length(p->'items')
+       or exists(select 1 from jsonb_array_elements(p->'items') el,
+           lateral jsonb_array_elements_text(el->'sources') src(value)
+           where not exists(select from questions where org=t and job=s.result and id=src.value::uuid))
+       or exists(select from questions where org=t and job=s.result and not exists(
+           select from jsonb_array_elements(p->'items') el where (el->'sources') ? id::text))
+       then raise exception 'invalid lineage'; end if;
+     insert into layouts values(t,f,expected+1,s.result,p->'items');
    elsif op in ('suggest','decide') and s.phase='needs_review' then
      a:=(p->>'a')::uuid; b:=(p->>'b')::uuid; target_id:=a;
      if op='suggest' then insert into duplicates values(t,s.result,a,b);
-     else insert into dispositions values(t,s.result,a,b,p->>'decision'); end if;
+     else insert into dispositions values(p->>'reason',t,s.result,a,b,p->>'decision'); end if;
    else raise exception 'invalid transition'; end if;
    update forms set phase=s.phase,prior=s.prior,rev=expected+1,file_no=s.file_no,map_no=s.map_no,result=s.result
      where org=t and id=f;

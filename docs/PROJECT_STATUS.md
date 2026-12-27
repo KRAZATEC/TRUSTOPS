@@ -1,5 +1,7 @@
 # TRUSTOPS status at 6d1a6bf
 
+**Subsequent development** · [M2 stage report](m2/STAGE_REPORT.md). The founder approved the synthetic contract and expanded the exception through M2.8. The snapshot below predates that work. M1 and customer release remain blocked.
+
 The initial main branch was clean. The M0.1 inventory covered 307 tracked paths, parsed 102 JSON files and verified the 53 candidate SHA-256 entries. Private directories are ignored. [Inventory](REPOSITORY_INVENTORY.md) · [Requirements](REQUIREMENT_TRACEABILITY.md) · [Roadmap](PRODUCT_ROADMAP.md) · [Backlog](IMPLEMENTATION_BACKLOG.md) · [Decisions](OPEN_RISKS_AND_DECISIONS.md)
 
 M0.1 is partial pending clean reproduction and manual review of reachability, duplicated logic, request bounds and all inherited clauses. M0.2–5 are open. M1 has synthetic integration evidence. No stage has recorded independent security qualification or pilot approval. M2–6 have proposed requirements only.

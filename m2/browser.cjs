@@ -1,0 +1,68 @@
+const chromium=require('@sparticuz/chromium')
+const pw=require('playwright-core')
+const assert=require('node:assert/strict')
+const token=require('fs').readFileSync(0,'utf8')
+;(async()=>{
+ const browser=await pw.chromium.launch({args:['--disable-gpu'],executablePath:await chromium.executablePath(),headless:true})
+ const page=await browser.newPage({viewport:{width:375,height:780}})
+ page.setDefaultTimeout(8000)
+ const url='http://127.0.0.1:8765'
+ const btn=name=>page.getByRole('button',{name,exact:true}).first().click()
+ const wait=text=>page.getByText(text).first().waitFor()
+ const field=name=>page.getByLabel(name,{exact:true}).first()
+ const update=async name=>{
+   const before=await page.locator('#root>small').textContent()
+   await btn(name)
+   await page.waitForFunction(v=>document.querySelector('#root>small')?.textContent!==v,before)
+ }
+ try{
+  assert.equal((await page.goto(url)).status(),403)
+  await page.context().addCookies([{name:'lab',value:token,url,httpOnly:true,sameSite:'Strict'}])
+  await page.goto(url)
+  await field('Status').waitFor()
+  for(let kind of ['XLSX','CSV','PDF']){
+   await btn('New import')
+   const sample=await page.request.get(url+'/sample/'+kind.toLowerCase())
+   assert.equal(sample.status(),200)
+   await field('Synthetic file').setInputFiles({name:'lab.'+kind.toLowerCase(),mimeType:'application/octet-stream',buffer:await sample.body()})
+   let sent=page.waitForRequest(r=>r.url().endsWith('/write'))
+   await btn('Import questions')
+   let payload=(await sent).postDataJSON()
+   await field('Question text').waitFor()
+   const replay=body=>page.evaluate(async data=>(await fetch('/write',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)})).status,body)
+   assert.equal(await replay(payload),200)
+   assert.equal(await replay({...payload,title:'different'}),409)
+   if(kind==='XLSX'){
+    await field('Decision reason').fill('Same source wording')
+    await update('confirm duplicate')
+    await field('Question text').fill('Edited question')
+    await field('Response').selectOption('boolean')
+    await update('Save correction')
+    await field('Split after character').fill('6')
+    await update('Split saved text')
+    await update('Merge next')
+    await update('Move up')
+    await update('Exclude')
+    await update('Include')
+    await field('Manual question').fill('Manual entry')
+    await update('Add question')
+    assert.equal(await page.locator('article').count(),3)
+    await update('Archive')
+    await update('Restore')
+    await page.getByText('Import and edit history',{exact:true}).click()
+    await wait(/Same source wording/)
+    assert.equal(await page.locator('details details').count(),7)
+    assert.equal(await replay({id:payload.id,rev:1,op:'archive'}),409)
+   }
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   await btn('Questionnaires')
+   await field('Status').waitFor()
+   console.log(kind+' synthetic browser import and mobile layout PASS')
+  }
+  assert.equal(await page.locator('article').count(),3)
+  console.log('Correction, split, merge, move, exclusion, addition, duplicate, archive and restore PASS')
+ }catch(e){
+  console.error('FAIL',e.message.slice(0,250),await page.locator('body').innerText().then(t=>t.slice(0,150)))
+  process.exitCode=1
+ }finally{await browser.close()}
+})()

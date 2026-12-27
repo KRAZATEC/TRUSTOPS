@@ -74,7 +74,7 @@ assert sql("select body from survey.revisions where question=%s order by n",(q,)
 for table in ("files","questions","revisions","events"):
     deny(lambda:sql("delete from survey."+table),"42501")
 deny(lambda:sql("update survey.questions set original='changed'"),"42501")
-pair=dict(a=str(q),b=str(r))
+pair=dict(a=str(q),b=str(r),reason="same control")
 deny(lambda:apply("suggest",5,dict(a=str(r),b=str(q))),"23514")
 assert apply("suggest",5,pair)==6
 assert apply("decide",6,dict(pair,decision="confirm"))==7
@@ -97,7 +97,7 @@ for name, in sql("select tablename from pg_tables where schemaname='survey'"):
 deny(lambda:apply("archive",9),"42501")
 sql("reset role")
 deny(lambda:sql("insert into survey.sources values(%s,%s,1,1,'bad')",(B,f)),"23503")
-assert sql("select count(*) from pg_class where relnamespace='survey'::regnamespace and relkind='r' and relrowsecurity and relforcerowsecurity").fetchone()==(10,)
+assert sql("select count(*) from pg_class where relnamespace='survey'::regnamespace and relkind='r' and relrowsecurity and relforcerowsecurity").fetchone()==(11,)
 for role in ("viewer","reviewer","contributor","security_admin"):
     sql("update trust.memberships set role=%s where org=%s",(role,A))
     scope(db,A,"alpha")
@@ -111,7 +111,7 @@ deny(lambda:apply("archive",9),"42501")
 sql("reset role")
 sql("set role trust_api")
 deny(lambda:sql("select * from survey.forms"),"42501")
-print("Ten forced RLS policies, role restrictions, suspension, tenant isolation and foreign keys PASS")
+print("Eleven forced RLS policies, role restrictions, suspension, tenant isolation and foreign keys PASS")
 result=subprocess.run(["alembic","downgrade","007_review"],capture_output=True,text=True)
 assert result.returncode and "refusing rollback of populated" in result.stderr
 sql("reset role")
