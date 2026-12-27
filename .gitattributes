@@ -1,0 +1,3 @@
+# Preserve the bytes recorded in the evidence manifests.
+* -text
+*.sh text eol=lf

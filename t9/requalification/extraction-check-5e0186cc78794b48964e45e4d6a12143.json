@@ -1,0 +1,27 @@
+{
+  "target": "extraction-check",
+  "round": 1,
+  "utc": "2026-12-27T04:10:54.3342069Z",
+  "seconds": 301.88,
+  "command": "docker build --target extraction-check --progress=plain --output=type=cacheonly --no-cache-filter extraction-check --build-arg T5_REALTIME=1 -f t3/Dockerfile .",
+  "exit": 1,
+  "canaryDetected": false,
+  "passed": false,
+  "checks": [
+    "#51 9.261 T6 migration round trip PASS",
+    "#51 13.12 MinIO checksum rejection, signed conditional header and anonymous read denial PASS",
+    "#51 17.86 Role gates, forged fields, storage pinning, rollback and 20 confirmations PASS",
+    "#51 23.17 R1 signed WF-01 handoff, 20 duplicate deliveries, single durable job and lost response PASS",
+    "#51 25.20 V1 replacement role matrix, acknowledgement, stale pointer and supersession PASS",
+    "#51 28.35 V2 missing/null, duplicate generations, delete marker, checksum, size and swapped bytes PASS",
+    "#51 28.77 Versioning gate, receipt replay without storage and revoked uploader PASS",
+    "#51 29.06 R2 redispatch and single acceptance after timeout PASS",
+    "#51 272.2 Traceback (most recent call last):",
+    "#51 272.4   File \"/work/test_intake.py\", line 475, in <module>",
+    "#51 272.4   File \"/work/scanner.py\", line 47, in scan",
+    "#51 272.4   File \"/work/scanner.py\", line 41, in version",
+    "#51 272.4   File \"/work/scanner.py\", line 20, in request",
+    "#51 272.4 FileNotFoundError: [Errno 2] No such file or directory",
+    "ERROR: failed to build: failed to solve: process \"/bin/sh -c sh check.sh\" did not complete successfully: exit code: 1"
+  ]
+}

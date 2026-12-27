@@ -1,0 +1,16 @@
+{
+  "target": "storage-check",
+  "round": 1,
+  "utc": "2026-12-27T05:18:42.9840769Z",
+  "seconds": 65.17,
+  "command": "docker build --build-arg LAB_MINIO=trustops-minio:review --target storage-check --progress=plain --output=type=cacheonly --no-cache-filter storage-check --build-arg T5_REALTIME=1 -f t3/Dockerfile .",
+  "exit": 0,
+  "canaryDetected": false,
+  "passed": true,
+  "checks": [
+    "#34 34.09 T6 migration round trip PASS",
+    "#34 43.03 T9 pinned older bytes, unversioned GET/HEAD and invalid generation denials PASS",
+    "#34 43.13 T9 signed GET generation binding and STS foreign key, list, write and delete denials PASS"
+  ],
+  "image": "sha256:42a04c68aca1b6220626a26dff303bba3cfb843fbb9d6e5433a1398f904cf0c8"
+}

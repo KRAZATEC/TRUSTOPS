@@ -1,0 +1,30 @@
+{
+  "target": "extraction-check",
+  "round": 1,
+  "utc": "2026-12-26T18:36:09.8945218Z",
+  "seconds": 138.59,
+  "command": "docker build --target extraction-check --progress=plain --output=type=cacheonly --no-cache-filter fresh,extraction-check --build-arg T5_REALTIME=1 -f t3/Dockerfile .",
+  "exit": 1,
+  "canaryDetected": false,
+  "passed": false,
+  "checks": [
+    "#13 29.28 Database test passed.",
+    "#13 65.83 Database test passed.",
+    "#13 66.35 Database test passed.",
+    "#43 8.581 T6 migration round trip PASS",
+    "#43 13.16 MinIO checksum rejection, signed conditional header and anonymous read denial PASS",
+    "#43 16.03 Role gates, forged fields, storage pinning, rollback and 20 confirmations PASS",
+    "#43 19.52 R1 signed WF-01 handoff, 20 duplicate deliveries, single durable job and lost response PASS",
+    "#43 20.40 V1 replacement role matrix, acknowledgement, stale pointer and supersession PASS",
+    "#43 22.63 V2 missing/null, duplicate generations, delete marker, checksum, size and swapped bytes PASS",
+    "#43 22.92 Versioning gate, receipt replay without storage and revoked uploader PASS",
+    "#43 23.19 R2 redispatch and single acceptance after timeout PASS",
+    "#43 57.74 ClamAV private INSTREAM PASS 28222@1798266426 0.406",
+    "#43 60.64 T7 signed lease, private GET, ClamAV, isolated parser, atomic publication, WF-02 PASS",
+    "#43 62.72 Traceback (most recent call last):",
+    "#43 62.74   File \"/work/test_intake.py\", line 446, in <module>",
+    "#43 62.74   File \"/work/test_extraction.py\", line 78, in exercise",
+    "#43 62.74 TypeError: 'NoneType' object is not subscriptable",
+    "ERROR: failed to build: failed to solve: process \"/bin/sh -c sh check.sh\" did not complete successfully: exit code: 1"
+  ]
+}

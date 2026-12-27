@@ -1,0 +1,74 @@
+name: trustops-t7
+# Attach only the private delivery and versioned storage endpoints to work.
+# The database remains on the separate T3 network.
+networks:
+  work:
+    internal: true
+  lab:
+    external: true
+    name: trustops-t3_lab
+volumes:
+  scan:
+  credentials:
+    external: true
+    name: trustops-t7-worker
+  delivery:
+    external: true
+    name: trustops-t7-delivery
+x-private: &private
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  user: "10001:10001"
+  tmpfs: ["/tmp:noexec,nosuid,nodev,size=100m"]
+  pids_limit: 64
+services:
+  scanner:
+    <<: *private
+    build:
+      context: .
+      dockerfile: Scanner.Dockerfile
+      target: daemon
+    network_mode: none
+    volumes: ["scan:/run/scan"]
+    environment:
+      TZ: UTC
+    healthcheck:
+      test: ["CMD-SHELL","test -S /run/scan/clamd.sock"]
+      interval: 5s
+      retries: 60
+  delivery:
+    <<: *private
+    build:
+      context: ..
+      dockerfile: t3/Dockerfile
+      target: extraction-api
+    networks: [work,lab]
+    volumes: ["delivery:/run/delivery:ro"]
+    environment:
+      EXTRACTION_QUALIFIED: ${EXTRACTION_QUALIFIED:-no}
+      WORKER_ID: ${WORKER_ID:-}
+      WORKER_ORG: ${WORKER_ORG:-}
+      READ_ORIGIN: ${READ_ORIGIN:-}
+      READ_BUCKET: ${READ_BUCKET:-}
+      READ_REGION: ${READ_REGION:-us-east-1}
+  worker:
+    <<: *private
+    build:
+      context: ..
+      dockerfile: t3/Dockerfile
+      target: extraction-worker
+    profiles: [processing]
+    networks: [work]
+    volumes: ["credentials:/run/worker:ro","scan:/run/scan:ro"]
+    cpus: 1
+    mem_limit: 768m
+    environment:
+      WORKER_ID: ${WORKER_ID:-}
+      WORKER_ORG: ${WORKER_ORG:-}
+      WORKER_CA: /run/worker/ca.pem
+      READ_ORIGIN: ${READ_ORIGIN:-}
+      DELIVERY_URL: https://delivery:9443
+    depends_on:
+      scanner: {condition: service_healthy}
+      delivery: {condition: service_started}

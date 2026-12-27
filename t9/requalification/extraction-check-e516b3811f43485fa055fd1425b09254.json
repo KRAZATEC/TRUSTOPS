@@ -1,0 +1,23 @@
+{
+  "target": "extraction-check",
+  "round": 1,
+  "utc": "2026-12-27T04:19:03.8761855Z",
+  "seconds": 146.09,
+  "command": "docker build --target extraction-check --progress=plain --output=type=cacheonly --no-cache-filter extraction-check --build-arg T5_REALTIME=1 -f t3/Dockerfile .",
+  "exit": 0,
+  "canaryDetected": false,
+  "passed": true,
+  "checks": [
+    "#51 9.243 T6 migration round trip PASS",
+    "#51 11.34 MinIO checksum rejection, signed conditional header and anonymous read denial PASS",
+    "#51 14.25 Role gates, forged fields, storage pinning, rollback and 20 confirmations PASS",
+    "#51 21.45 R1 signed WF-01 handoff, 20 duplicate deliveries, single durable job and lost response PASS",
+    "#51 23.46 V1 replacement role matrix, acknowledgement, stale pointer and supersession PASS",
+    "#51 26.35 V2 missing/null, duplicate generations, delete marker, checksum, size and swapped bytes PASS",
+    "#51 26.78 Versioning gate, receipt replay without storage and revoked uploader PASS",
+    "#51 27.04 R2 redispatch and single acceptance after timeout PASS",
+    "#51 115.4 ClamAV private INSTREAM PASS 28222@1798266426 1.012",
+    "#51 120.0 T7 signed lease, private GET, ClamAV, isolated parser, atomic publication, WF-02 PASS",
+    "#51 123.9 T7 NO_TEXT, active-content quarantine, failed observations and zero partial publication PASS"
+  ]
+}

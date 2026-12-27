@@ -1,0 +1,126 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Remediation.Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 4.62kB 0.2s done
+#1 DONE 0.4s
+
+#2 [internal] load metadata for docker.io/library/golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/golang:1.24.8-bookworm@sha256:4ed690d6649d63c312b99a6120025ec79ce3b542968a37da53d6236c7c61a848
+#3 DONE 2.3s
+
+#2 [internal] load metadata for docker.io/library/golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e
+#2 DONE 2.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 61B 0.0s done
+#4 DONE 0.2s
+
+#5 [patched 1/7] FROM docker.io/library/golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e
+#5 resolve docker.io/library/golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e 0.1s done
+#5 DONE 0.1s
+
+#6 [builder 1/3] FROM docker.io/library/golang:1.24.8-bookworm@sha256:4ed690d6649d63c312b99a6120025ec79ce3b542968a37da53d6236c7c61a848
+#6 resolve docker.io/library/golang:1.24.8-bookworm@sha256:4ed690d6649d63c312b99a6120025ec79ce3b542968a37da53d6236c7c61a848 0.1s done
+#6 DONE 0.1s
+
+#7 [patched 2/7] WORKDIR /src
+#7 CACHED
+
+#8 [builder 2/3] WORKDIR /src
+#8 CACHED
+
+#9 [builder 3/3] RUN git init . && git remote add origin https://github.com/minio/minio.git &&     git fetch --depth=1 origin refs/tags/RELEASE.2025-10-15T17-29-55Z &&     git checkout --detach FETCH_HEAD &&     test "$(git rev-parse HEAD)" = 9e49d5e7a648f00e26f2246f4dc28e6b07f8c84a &&     go build -mod=readonly -trimpath -ldflags="$(go run buildscripts/gen-ldflags.go)" -o /minio . &&     /minio --version
+#9 CACHED
+
+#10 [patched 3/7] COPY --from=builder /src/ ./
+#10 CACHED
+
+#11 [patched 4/7] RUN --mount=type=cache,target=/go/pkg/mod,from=builder,source=/go/pkg/mod,id=minio-review go get github.com/apache/thrift@v0.24.0 github.com/buger/jsonparser@v1.1.2 github.com/go-jose/go-jose/v4@v4.1.6 github.com/klauspost/compress@v1.20.2 github.com/rabbitmq/amqp091-go@v1.14.0 filippo.io/edwards25519@v1.1.1 github.com/Azure/go-ntlmssp@v0.1.1 github.com/eclipse/paho.mqtt.golang@v1.5.1 github.com/prometheus/prometheus@v0.311.3 go.mongodb.org/mongo-driver@v1.17.7 go.opentelemetry.io/otel/sdk@v1.47.0 golang.org/x/net@v0.64.0 google.golang.org/grpc@v1.83.2 && go list -mod=mod -deps . >/dev/null && go mod verify
+#11 CACHED
+
+#9 [builder 3/3] RUN git init . && git remote add origin https://github.com/minio/minio.git &&     git fetch --depth=1 origin refs/tags/RELEASE.2025-10-15T17-29-55Z &&     git checkout --detach FETCH_HEAD &&     test "$(git rev-parse HEAD)" = 9e49d5e7a648f00e26f2246f4dc28e6b07f8c84a &&     go build -mod=readonly -trimpath -ldflags="$(go run buildscripts/gen-ldflags.go)" -o /minio . &&     /minio --version
+#9 CACHED
+
+#12 [patched 5/7] RUN --mount=type=cache,target=/go/pkg/mod,from=builder,source=/go/pkg/mod,id=minio-review go get github.com/go-openapi/swag/yamlutils@v0.27.1 && go list -mod=mod -deps . >/dev/null && go mod verify
+#12 7.929 go: downloading github.com/go-openapi/swag v0.27.1
+#12 7.930 go: downloading github.com/go-openapi/swag/yamlutils v0.27.1
+#12 12.49 go: downloading github.com/go-openapi/swag/conv v0.27.1
+#12 12.51 go: downloading github.com/go-openapi/swag/jsonutils v0.27.1
+#12 12.60 go: downloading github.com/go-openapi/swag/typeutils v0.27.1
+#12 14.56 go: downloading github.com/go-openapi/swag/pools v0.27.1
+#12 21.20 go: upgraded github.com/go-openapi/swag/conv v0.25.4 => v0.27.1
+#12 21.20 go: upgraded github.com/go-openapi/swag/jsonutils v0.25.4 => v0.27.1
+#12 21.20 go: added github.com/go-openapi/swag/pools v0.27.1
+#12 21.20 go: upgraded github.com/go-openapi/swag/typeutils v0.25.4 => v0.27.1
+#12 21.20 go: upgraded github.com/go-openapi/swag/yamlutils v0.25.4 => v0.27.1
+#12 110.9 all modules verified
+#12 DONE 111.3s
+
+#13 [patched 6/7] RUN <<'PATCH' (set -eu...)
+#13 DONE 4.0s
+
+#14 [patched 7/7] RUN --mount=type=cache,target=/go/pkg/mod,from=builder,source=/go/pkg/mod,id=minio-review --mount=type=cache,target=/root/.cache/go-build,id=review-build GOMAXPROCS=1 GOMEMLIMIT=1150MiB go build -p 1 -v -mod=readonly -trimpath -ldflags="$(go run buildscripts/gen-ldflags.go)" -o /minio . && /minio --version && sha256sum /minio go.mod go.sum
+#14 18.11 github.com/go-openapi/swag/jsonutils/adapters/ifaces
+#14 18.23 github.com/go-openapi/swag/conv
+#14 18.27 github.com/go-openapi/swag/pools
+#14 18.29 github.com/go-openapi/swag/typeutils
+#14 18.43 github.com/go-openapi/swag/jsonutils/adapters/stdlib/json
+#14 19.11 github.com/go-openapi/swag/jsonutils/adapters
+#14 19.32 github.com/go-openapi/swag/jsonutils
+#14 19.46 github.com/go-openapi/swag/yamlutils
+#14 19.73 github.com/go-openapi/swag/loading
+#14 20.18 github.com/go-openapi/spec
+#14 22.20 github.com/go-openapi/analysis/internal/flatten/normalize
+#14 22.28 github.com/go-openapi/analysis/internal/flatten/operations
+#14 22.41 github.com/go-openapi/analysis/internal/flatten/replace
+#14 22.53 github.com/go-openapi/analysis/internal/flatten/schutils
+#14 22.57 github.com/go-openapi/analysis/internal/flatten/sortref
+#14 22.88 github.com/go-openapi/analysis
+#14 23.50 github.com/go-openapi/loads
+#14 24.09 github.com/go-openapi/swag
+#14 24.46 github.com/go-openapi/runtime
+#14 24.76 github.com/go-openapi/runtime/middleware/untyped
+#14 24.86 github.com/go-openapi/runtime/security
+#14 24.94 github.com/go-openapi/validate
+#14 26.81 github.com/go-openapi/runtime/middleware
+#14 27.54 github.com/minio/console/models
+#14 28.63 github.com/minio/console/api/operations/auth
+#14 28.96 github.com/minio/console/api/operations/bucket
+#14 29.67 github.com/minio/console/api/operations/license
+#14 29.88 github.com/minio/console/api/operations/object
+#14 31.39 github.com/minio/console/api/operations/public
+#14 31.95 github.com/minio/console/api/operations/system
+#14 32.19 github.com/minio/console/api/operations
+#14 33.64 github.com/minio/console/pkg/auth
+#14 35.38 github.com/minio/console/api
+#14 52.79 github.com/minio/minio/cmd
+#14 708.0 github.com/minio/minio
+#14 744.2 minio version DEVELOPMENT.2025-10-15T17-29-55Z (commit-id=9e49d5e7a648f00e26f2246f4dc28e6b07f8c84a)
+#14 744.2 Runtime: go1.27.5 linux/amd64
+#14 744.2 License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+#14 744.2 Copyright: 2015-2025 MinIO, Inc.
+#14 745.3 de13b9730ec330dd3fbdcb0977cfdc7d8e147ec5352fdc26cca9d08e7ee7002f  /minio
+#14 745.4 35b3d226e64835cfd3c0b89a7a96cde406f32aa688ceeaa90390660091a81256  go.mod
+#14 745.4 a5c604cc40c0dd96986746c51841a27c3b6851a2660ba1263ca78c665928e01a  go.sum
+#14 DONE 747.0s
+
+#15 [stage-2 1/1] COPY --from=patched /minio /minio
+#15 DONE 0.6s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 7.2s done
+#16 exporting manifest sha256:dbf8be3c626ecf476adfcd22fa2b7a942bdd8ad175795a8ea6c978c087803c9a 0.1s done
+#16 exporting config sha256:f6abae710f930341cda65b62d7de8a98b29b93bd7d8195d94868fd273fe3cf26
+#16 exporting config sha256:f6abae710f930341cda65b62d7de8a98b29b93bd7d8195d94868fd273fe3cf26 0.1s done
+#16 exporting attestation manifest sha256:62bc974d4e56c62dc514ae64e962250622156a57431561344ddb57fa93b63574
+#16 exporting attestation manifest sha256:62bc974d4e56c62dc514ae64e962250622156a57431561344ddb57fa93b63574 0.1s done
+#16 exporting manifest list sha256:0b3a27eb44ce1f9966fccc759ec79b694f81606e5d03bda2d3c4f2927362bba3
+#16 exporting manifest list sha256:0b3a27eb44ce1f9966fccc759ec79b694f81606e5d03bda2d3c4f2927362bba3 0.1s done
+#16 naming to docker.io/library/trustops-minio:yaml-review 0.0s done
+#16 unpacking to docker.io/library/trustops-minio:yaml-review
+#16 unpacking to docker.io/library/trustops-minio:yaml-review 4.0s done
+#16 DONE 12.1s

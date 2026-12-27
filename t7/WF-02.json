@@ -1,0 +1,59 @@
+{
+  "name": "WF-02 · Processing status",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "nodes": [
+    {
+      "id": "fc03213e-23e6-416b-9f1f-1b115bf62f7a",
+      "name": "Private status",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "4baed170-8cde-41f7-aaf4-32394511593c",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "trustops-status-v1",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      }
+    },
+    {
+      "id": "da624f20-94fa-4163-9f35-1ae0ccbdf8b3",
+      "name": "Observe only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const row=$input.first().json.body;\nconst fields=['job_id','correlation_id','attempt','status','code'];\nconst id=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;\nconst codes=['LEASE_EXPIRED','STORAGE_UNAVAILABLE','SCANNER_UNAVAILABLE','PARSER_TIMEOUT','MALWARE','ACTIVE_CONTENT','DIGEST_MISMATCH','INVALID_PDF','ENCRYPTED','RESOURCE_LIMIT','RESULT_LIMIT','INVALID_RESULT'];\nif(!row||Object.keys(row).length!==fields.length||!fields.every(k=>Object.hasOwn(row,k))\n ||![row.job_id,row.correlation_id].every(v=>typeof v==='string'&&id.test(v))\n ||!Number.isSafeInteger(row.attempt)||row.attempt<0\n ||!['queued','running','retry_wait','succeeded','failed','cancelled','quarantined'].includes(row.status)\n ||(row.code!==null&&!codes.includes(row.code)))throw Error('INVALID_STATUS');\nreturn [{json:{job_id:row.job_id,correlation_id:row.correlation_id,status:row.status,attempt:row.attempt,\n code:row.code,route:['quarantined','failed'].includes(row.status)?'WF-16':'observe'}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Private status": {
+      "main": [
+        [
+          {
+            "node": "Observe only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

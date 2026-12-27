@@ -1,0 +1,19 @@
+{
+  "target": "storage-check",
+  "round": 1,
+  "utc": "2026-12-27T04:18:27.6490641Z",
+  "seconds": 35.99,
+  "command": "docker build --target storage-check --progress=plain --output=type=cacheonly --no-cache-filter storage-check --build-arg T5_REALTIME=1 -f t3/Dockerfile .",
+  "exit": 1,
+  "canaryDetected": false,
+  "passed": false,
+  "checks": [
+    "#35 14.05 T6 migration round trip PASS",
+    "#35 24.75 T9 BLOCKED MinIO STS permits latest for the allowed key",
+    "#35 24.89 T9 signed GET generation binding and STS foreign key, list, write and delete denials PASS",
+    "#35 24.94 Traceback (most recent call last):",
+    "#35 24.94   File \"/work/test_intake.py\", line 222, in <module>",
+    "#35 24.94 AssertionError: Provider cannot enforce version-only signer scope",
+    "ERROR: failed to build: failed to solve: process \"/bin/sh -c mkdir /scratch/db /scratch/storage && ln -s /scratch/db /tmp/db && sh check.sh\" did not complete successfully: exit code: 1"
+  ]
+}

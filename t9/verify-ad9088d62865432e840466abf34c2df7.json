@@ -1,0 +1,17 @@
+{
+  "target": "verify",
+  "round": 2,
+  "utc": "2026-12-26T18:41:09.8472970Z",
+  "seconds": 47.71,
+  "command": "docker build --target verify --progress=plain --output=type=cacheonly --no-cache-filter verify --build-arg T5_REALTIME=1 -f t3/Dockerfile .",
+  "exit": 0,
+  "canaryDetected": false,
+  "passed": true,
+  "checks": [
+    "#39 12.45 S1 login, PKCE, callback replay, invalid claims, CSRF, logout, idle and absolute expiry PASS",
+    "#39 17.67 S1 invitation expiry, replacement, wrong email, replay and 8 concurrent redemptions PASS",
+    "#39 20.30 S2 ten memberships, membership and audit permissions, paging, forged selectors, A-B-A PASS",
+    "#39 30.80 Chromium desktop and mobile workspace flows PASS",
+    "#39 31.36 S1 disabled account, next-request revocation and stale revision PASS"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "target": "release-check",
+  "round": 1,
+  "utc": "2026-12-27T03:10:25.3979574Z",
+  "seconds": 66.16,
+  "command": "docker build --target release-check --progress=plain --output=type=cacheonly --no-cache-filter release-check --build-arg T5_REALTIME=1 -f t3/Dockerfile .",
+  "exit": 1,
+  "canaryDetected": false,
+  "passed": false,
+  "checks": []
+}

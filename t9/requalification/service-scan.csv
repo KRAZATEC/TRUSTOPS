@@ -1,0 +1,8 @@
+"service","date","coverage","total","critical","high"
+"storage","27-12-2026 03:54:09","gobinary","142","7","75"
+"postgres","27-12-2026 04:04:36","debian","688","3","124"
+"mail","27-12-2026 03:54:10","alpine+gobinary","12","0","3"
+"clamav","27-12-2026 04:04:39","alpine","24","0","3"
+"keycloak","27-12-2026 04:10:39","jar+redhat","63","0","1"
+"n8n2","27-12-2026 04:07:05","alpine+cargo+node-pkg","32","0","11"
+"n8n3","27-12-2026 04:05:35","alpine+cargo+node-pkg","29","0","9"

@@ -1,0 +1,23 @@
+{
+  "target": "provider-check",
+  "round": 1,
+  "utc": "2026-12-27T06:44:29.9767372Z",
+  "seconds": 200.5,
+  "command": "docker build --build-arg LAB_MINIO=trustops-minio:review --build-arg T9_RESTRICTED=1 --target provider-check --progress=plain --output=type=cacheonly --no-cache-filter provider-check --build-arg T5_REALTIME=1 -f t3/Dockerfile .",
+  "exit": 0,
+  "canaryDetected": false,
+  "passed": true,
+  "checks": [
+    "#44 45.28 T6 migration round trip PASS",
+    "#44 57.39 MinIO checksum rejection, signed conditional header and anonymous read denial PASS",
+    "#44 61.15 Role gates, forged fields, storage pinning, rollback and 20 confirmations PASS",
+    "#44 66.89 R1 signed WF-01 handoff, 20 duplicate deliveries, single durable job and lost response PASS",
+    "#44 69.65 V1 replacement role matrix, acknowledgement, stale pointer and supersession PASS",
+    "#44 72.07 V2 missing/null, duplicate generations, delete marker, checksum, size and swapped bytes PASS",
+    "#44 72.39 Versioning gate, receipt replay without storage and revoked uploader PASS",
+    "#44 103.6 R2 real dispatcher recovery 31.21s PASS",
+    "#44 105.0 R2 redispatch and single acceptance after timeout PASS",
+    "#44 154.5 Chromium PDF upload and acknowledged replacement PASS"
+  ],
+  "image": "sha256:890a488257845801880e427823a9c0cb45cb3f479b63f3205be253cbeaf60a60"
+}

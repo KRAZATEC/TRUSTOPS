@@ -1,0 +1,35 @@
+2026/12/27 11:03:05 http2: server: error reading preface from client //./pipe/dockerDesktopLinuxEngine: file already closed
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 19.91kB 0.2s
+#1 transferring dockerfile: 19.91kB 0.2s done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/trustops-clamav:review
+#2 DONE 0.2s
+
+#3 [fresh 1/2] FROM docker.io/library/trustops-clamav:review@sha256:8e0b690811a4f46285def9329ca2a0c814fc2294b852a31364fd6f9ec5333027
+#3 resolve docker.io/library/trustops-clamav:review@sha256:8e0b690811a4f46285def9329ca2a0c814fc2294b852a31364fd6f9ec5333027 0.1s done
+#3 DONE 0.7s
+
+#4 [fresh 2/2] RUN freshclam --stdout
+#4 1.615 ClamAV update process started at Sun Dec 27 05:33:08 2026
+#4 1.674 daily database available for download (remote version: 28222)
+#4 6.130 Testing database: '/var/lib/clamav/tmp.6801c9e04f/daily.cvd' ...
+#4 94.47 Database test passed.
+#4 94.54 daily.cvd updated (version: 28222, sigs: 355842, f-level: 90, builder: svc.clamav-publisher)
+#4 94.55 main database available for download (remote version: 63)
+#4 124.6 WARNING: Download failed (28) WARNING:  Message: Timeout was reached
+#4 124.7 WARNING: Can't download main.cvd from https://database.clamav.net/main.cvd
+#4 124.7 Trying again in 5 secs...
+#4 129.7 main database available for download (remote version: 63)
+#4 147.3 Testing database: '/var/lib/clamav/tmp.6801c9e04f/main.cvd' ...
+#4 170.0 Database test passed.
+#4 170.0 main.cvd updated (version: 63, sigs: 3287027, f-level: 90, builder: tomjudge)
+#4 170.1 bytecode database available for download (remote version: 339)
+#4 171.1 Testing database: '/var/lib/clamav/tmp.6801c9e04f/bytecode.cvd' ...
+#4 171.3 Database test passed.
+#4 171.3 bytecode.cvd updated (version: 339, sigs: 80, f-level: 90, builder: nrandolp)
+#4 171.3 WARNING: Clamd was NOT notified: Can't connect to clamd through /tmp/clamd.sock: No such file or directory
+#4 DONE 172.5s

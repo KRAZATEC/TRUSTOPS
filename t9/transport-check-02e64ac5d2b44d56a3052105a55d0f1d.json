@@ -1,0 +1,20 @@
+{
+  "target": "transport-check",
+  "round": 1,
+  "utc": "2026-12-27T03:29:52.7715874Z",
+  "seconds": 64.74,
+  "command": "docker build --target transport-check --progress=plain --output=type=cacheonly --no-cache-filter transport-check --build-arg T5_REALTIME=1 -f t3/Dockerfile .",
+  "exit": 0,
+  "canaryDetected": false,
+  "passed": true,
+  "checks": [
+    "#31 12.41 T9 V6 claim 2048 8192 5.01 PASS",
+    "#31 12.93 T9 V6 fail 8192 4096 5.0 PASS",
+    "#31 12.93 T9 V6 retry 4096 4096 5.0 PASS",
+    "#31 12.93 T9 V6 status 0 65536 5.0 PASS",
+    "#31 17.40 T9 V6 webhook request, response, delayed input PASS",
+    "#31 17.40 T9 V6 document-processing 4096 4096 10.0 PASS",
+    "#31 27.86 T9 V6 complete 16777216 4096 20.01 PASS",
+    "#31 37.46 T9 V6 confirm-upload 4096 4096 30.01 PASS"
+  ]
+}

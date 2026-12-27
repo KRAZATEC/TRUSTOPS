@@ -1,0 +1,21 @@
+{
+  "target": "storage-check",
+  "round": 1,
+  "utc": "2026-12-27T04:11:38.9882017Z",
+  "seconds": 157.0,
+  "command": "docker build --target storage-check --progress=plain --output=type=cacheonly --no-cache-filter storage-check --build-arg T5_REALTIME=1 -f t3/Dockerfile .",
+  "exit": 1,
+  "canaryDetected": false,
+  "passed": false,
+  "checks": [
+    "#35 16.10 T6 migration round trip PASS",
+    "#35 48.80 Traceback (most recent call last):",
+    "#35 48.81 ConnectionRefusedError: [Errno 111] Connection refused",
+    "#35 48.81 Traceback (most recent call last):",
+    "#35 48.81         self, f\"Failed to establish a new connection: {e}\"",
+    "#35 48.81 urllib3.exceptions.NewConnectionError: AWSHTTPSConnection(host='localhost', port=9000): Failed to establish a new connection: [Errno 111] Connection refused",
+    "#35 48.81 Traceback (most recent call last):",
+    "#35 48.81   File \"/work/test_intake.py\", line 76, in <module>",
+    "ERROR: failed to build: failed to solve: process \"/bin/sh -c mkdir /scratch/db /scratch/storage && ln -s /scratch/db /tmp/db && ln -s /scratch/storage /tmp/storage && sh check.sh\" did not complete successfully: exit code: 1"
+  ]
+}

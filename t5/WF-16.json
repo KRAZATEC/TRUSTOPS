@@ -1,0 +1,53 @@
+{
+  "name": "WF-16 · Operational failure handler",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "nodes": [
+    {
+      "id": "0bdfa022-cc5c-4f63-bde1-c4ac43862d64",
+      "name": "Terminal alert",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "4b9c2a2e-7e0c-4656-86d2-499b69c7c2e7",
+      "name": "Operator notification",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const allowed = new Set(['NETWORK','RATE_LIMIT','UPSTREAM_5XX','DISPATCH_EXPIRED','PERMISSION','BAD_ENVELOPE','INVALID_RESOURCE','LEASE_EXPIRED','STORAGE_UNAVAILABLE','SCANNER_UNAVAILABLE','PARSER_TIMEOUT','MALWARE','ACTIVE_CONTENT','DIGEST_MISMATCH','INVALID_PDF','ENCRYPTED','RESOURCE_LIMIT','RESULT_LIMIT','INVALID_RESULT']);\nconst uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;\nreturn $input.all().map(({json: row}) => {\n  const {id, event_id, job_id, correlation_id, status, code, attempt} = row;\n  const ids = [id, event_id, correlation_id];\n  if (job_id != null) ids.push(job_id);\n  if (ids.some(x => typeof x !== 'string' || !uuid.test(x)) ||\n      !['dead_letter','failed','quarantined'].includes(status) ||\n      !allowed.has(code) || !Number.isSafeInteger(attempt) || attempt < 1) {\n    throw new Error('INVALID_ALERT');\n  }\n  const channel = ['PERMISSION','DIGEST_MISMATCH','MALWARE','ACTIVE_CONTENT'].includes(code) ? 'security' : 'operations';\n  return {json: {id, event_id, job_id:job_id ?? null, correlation_id, status, code, attempt, channel}};\n});"
+      }
+    }
+  ],
+  "connections": {
+    "Terminal alert": {
+      "main": [
+        [
+          {
+            "node": "Operator notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

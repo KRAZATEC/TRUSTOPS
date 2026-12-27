@@ -1,0 +1,1479 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.69.3"
+  },
+  "ReportID": "01a2b5ac-e0d0-7162-bff0-22c21c915171",
+  "CreatedAt": "2026-12-27T04:05:35.5681452Z",
+  "ArtifactName": "localhost",
+  "ArtifactType": "filesystem",
+  "Metadata": {
+    "OS": {
+      "Family": "alpine",
+      "Name": "3.25.0"
+    }
+  },
+  "Results": [
+    {
+      "Target": "localhost (alpine 3.25.0)",
+      "Class": "os-pkgs",
+      "Type": "alpine",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2026-124747",
+          "PkgID": "busybox@1.38.0-r9",
+          "PkgName": "busybox",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64\u0026distro=3.25.0",
+            "UID": "e8b159dd975f6562"
+          },
+          "InstalledVersion": "1.38.0-r9",
+          "FixedVersion": "1.38.0-r12",
+          "Status": "fixed",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124747",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:4bff1839cccbebb41522c382c075c25842a56d0285a027306f745f0b892b147c",
+          "Title": "busybox: Heap buffer overflow in wget FTP resume when the resume offset exceeds the reported file size",
+          "Description": "A flaw was found in BusyBox. When resuming a download over File Transfer Protocol (FTP), the wget utility fails to verify that the resume offset does not exceed the file size reported by the server, resulting in an integer calculation error. A malicious FTP server or an on-path network attacker can exploit this issue by returning crafted file size metadata, triggering a heap-based buffer overflow with attacker-controlled data. Successful exploitation may allow an attacker to execute arbitrary code or crash the application, resulting in a denial of service (DoS).",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-787"
+          ],
+          "VendorSeverity": {
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-124747",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2569520",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-124747",
+            "https://www.cve.org/CVERecord?id=CVE-2026-124747"
+          ],
+          "PublishedDate": "2026-11-10T13:18:22.343Z",
+          "LastModifiedDate": "2026-11-14T03:17:23.86Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38753",
+          "PkgID": "busybox@1.38.0-r9",
+          "PkgName": "busybox",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64\u0026distro=3.25.0",
+            "UID": "e8b159dd975f6562"
+          },
+          "InstalledVersion": "1.38.0-r9",
+          "FixedVersion": "1.38.0-r10",
+          "Status": "fixed",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38753",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:6190c94ae31c95b2496708d243d04c52a93af2d79f97399430cf01b5528ade5c",
+          "Title": "busybox: Busybox: Denial of Service via crafted AWK script in awk_sub() function",
+          "Description": "A use-after-free in the awk_sub() function (editors/awk.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted AWK script.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-416"
+          ],
+          "VendorSeverity": {
+            "azure": 2,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "http://busybox.com",
+            "https://access.redhat.com/security/cve/CVE-2026-38753",
+            "https://busybox.net",
+            "https://lists.busybox.net/pipermail/busybox/2026-June/092352.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-38753",
+            "https://www.cve.org/CVERecord?id=CVE-2026-38753"
+          ],
+          "PublishedDate": "2026-07-15T21:16:36.677Z",
+          "LastModifiedDate": "2026-07-20T16:16:58.763Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38755",
+          "PkgID": "busybox@1.38.0-r9",
+          "PkgName": "busybox",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64\u0026distro=3.25.0",
+            "UID": "e8b159dd975f6562"
+          },
+          "InstalledVersion": "1.38.0-r9",
+          "FixedVersion": "1.38.0-r13",
+          "Status": "fixed",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38755",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:e76ed95f87bc6ecf3b41478226c1d0f969c2d22433fa9ce37d7b9ae1bb1a78d7",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in evalcommand() function",
+          "Description": "A heap overflow in the evalcommand() function (shell/ash.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted input.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-674",
+            "CWE-122"
+          ],
+          "VendorSeverity": {
+            "azure": 3,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-38755",
+            "https://busybox.com",
+            "https://busybox.net",
+            "https://lists.busybox.net/pipermail/busybox/2026-June/092354.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-38755",
+            "https://www.cve.org/CVERecord?id=CVE-2026-38755"
+          ],
+          "PublishedDate": "2026-07-15T22:16:47.34Z",
+          "LastModifiedDate": "2026-07-20T16:16:59.113Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-60876",
+          "PkgID": "busybox@1.38.0-r9",
+          "PkgName": "busybox",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64\u0026distro=3.25.0",
+            "UID": "e8b159dd975f6562"
+          },
+          "InstalledVersion": "1.38.0-r9",
+          "FixedVersion": "1.38.0-r11",
+          "Status": "fixed",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-60876",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:06f3119dc9d93ab279fd52663b0883e6ef2dac9c9db0faa1f5c94a1cff4b68f1",
+          "Title": "busybox: BusyBox wget: HTTP request-target allows header injection",
+          "Description": "BusyBox wget thru 1.3.7 accepted raw CR (0x0D)/LF (0x0A) and other C0 control bytes in the HTTP request-target (path/query), allowing the request line to be split and attacker-controlled headers to be injected. To preserve the HTTP/1.1 request-line shape METHOD SP request-target SP HTTP/1.1, a raw space (0x20) in the request-target must also be rejected (clients should use %20).",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-284"
+          ],
+          "VendorSeverity": {
+            "redhat": 1,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+              "V3Score": 5.4
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2025-60876",
+            "https://cert-portal.siemens.com/productcert/html/ssa-253495.html",
+            "https://gist.github.com/subyumatest/41554af6a72aedaacaec026adc311092",
+            "https://lists.busybox.net/pipermail/busybox/2025-November/091817.html",
+            "https://lists.busybox.net/pipermail/busybox/2025-November/091818.html",
+            "https://lists.busybox.net/pipermail/busybox/attachments/20250823/ccdc96ef/attachment-0001.htm",
+            "https://lists.busybox.net/pipermail/busybox/attachments/20250828/e7f90492/attachment.htm",
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-60876",
+            "https://www.cve.org/CVERecord?id=CVE-2025-60876"
+          ],
+          "PublishedDate": "2025-11-10T20:15:48.683Z",
+          "LastModifiedDate": "2026-06-17T09:50:10.33Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124747",
+          "PkgID": "busybox-binsh@1.38.0-r9",
+          "PkgName": "busybox-binsh",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64\u0026distro=3.25.0",
+            "UID": "9820624736b7ef8c"
+          },
+          "InstalledVersion": "1.38.0-r9",
+          "FixedVersion": "1.38.0-r12",
+          "Status": "fixed",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124747",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:2e5ed7badd9c7292e13fef843facb12a651f9575d130ba94a510fc9fcd3d2c00",
+          "Title": "busybox: Heap buffer overflow in wget FTP resume when the resume offset exceeds the reported file size",
+          "Description": "A flaw was found in BusyBox. When resuming a download over File Transfer Protocol (FTP), the wget utility fails to verify that the resume offset does not exceed the file size reported by the server, resulting in an integer calculation error. A malicious FTP server or an on-path network attacker can exploit this issue by returning crafted file size metadata, triggering a heap-based buffer overflow with attacker-controlled data. Successful exploitation may allow an attacker to execute arbitrary code or crash the application, resulting in a denial of service (DoS).",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-787"
+          ],
+          "VendorSeverity": {
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-124747",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2569520",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-124747",
+            "https://www.cve.org/CVERecord?id=CVE-2026-124747"
+          ],
+          "PublishedDate": "2026-11-10T13:18:22.343Z",
+          "LastModifiedDate": "2026-11-14T03:17:23.86Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38753",
+          "PkgID": "busybox-binsh@1.38.0-r9",
+          "PkgName": "busybox-binsh",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64\u0026distro=3.25.0",
+            "UID": "9820624736b7ef8c"
+          },
+          "InstalledVersion": "1.38.0-r9",
+          "FixedVersion": "1.38.0-r10",
+          "Status": "fixed",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38753",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:4a3c3f45d03876b136a0cd6528abb1e3484d6aeef1b94a0a4950fb184682c949",
+          "Title": "busybox: Busybox: Denial of Service via crafted AWK script in awk_sub() function",
+          "Description": "A use-after-free in the awk_sub() function (editors/awk.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted AWK script.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-416"
+          ],
+          "VendorSeverity": {
+            "azure": 2,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "http://busybox.com",
+            "https://access.redhat.com/security/cve/CVE-2026-38753",
+            "https://busybox.net",
+            "https://lists.busybox.net/pipermail/busybox/2026-June/092352.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-38753",
+            "https://www.cve.org/CVERecord?id=CVE-2026-38753"
+          ],
+          "PublishedDate": "2026-07-15T21:16:36.677Z",
+          "LastModifiedDate": "2026-07-20T16:16:58.763Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38755",
+          "PkgID": "busybox-binsh@1.38.0-r9",
+          "PkgName": "busybox-binsh",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64\u0026distro=3.25.0",
+            "UID": "9820624736b7ef8c"
+          },
+          "InstalledVersion": "1.38.0-r9",
+          "FixedVersion": "1.38.0-r13",
+          "Status": "fixed",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38755",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:0e6689225e9755e84c5eabfb395e3293f5934b0afa0449be0896dc72f194f8e0",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in evalcommand() function",
+          "Description": "A heap overflow in the evalcommand() function (shell/ash.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted input.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-674",
+            "CWE-122"
+          ],
+          "VendorSeverity": {
+            "azure": 3,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-38755",
+            "https://busybox.com",
+            "https://busybox.net",
+            "https://lists.busybox.net/pipermail/busybox/2026-June/092354.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-38755",
+            "https://www.cve.org/CVERecord?id=CVE-2026-38755"
+          ],
+          "PublishedDate": "2026-07-15T22:16:47.34Z",
+          "LastModifiedDate": "2026-07-20T16:16:59.113Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-60876",
+          "PkgID": "busybox-binsh@1.38.0-r9",
+          "PkgName": "busybox-binsh",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64\u0026distro=3.25.0",
+            "UID": "9820624736b7ef8c"
+          },
+          "InstalledVersion": "1.38.0-r9",
+          "FixedVersion": "1.38.0-r11",
+          "Status": "fixed",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-60876",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:bf40735def2efc90ce79b050e2aba651d14d2f541f7e26b5de619e8cac9f5cea",
+          "Title": "busybox: BusyBox wget: HTTP request-target allows header injection",
+          "Description": "BusyBox wget thru 1.3.7 accepted raw CR (0x0D)/LF (0x0A) and other C0 control bytes in the HTTP request-target (path/query), allowing the request line to be split and attacker-controlled headers to be injected. To preserve the HTTP/1.1 request-line shape METHOD SP request-target SP HTTP/1.1, a raw space (0x20) in the request-target must also be rejected (clients should use %20).",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-284"
+          ],
+          "VendorSeverity": {
+            "redhat": 1,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+              "V3Score": 5.4
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2025-60876",
+            "https://cert-portal.siemens.com/productcert/html/ssa-253495.html",
+            "https://gist.github.com/subyumatest/41554af6a72aedaacaec026adc311092",
+            "https://lists.busybox.net/pipermail/busybox/2025-November/091817.html",
+            "https://lists.busybox.net/pipermail/busybox/2025-November/091818.html",
+            "https://lists.busybox.net/pipermail/busybox/attachments/20250823/ccdc96ef/attachment-0001.htm",
+            "https://lists.busybox.net/pipermail/busybox/attachments/20250828/e7f90492/attachment.htm",
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-60876",
+            "https://www.cve.org/CVERecord?id=CVE-2025-60876"
+          ],
+          "PublishedDate": "2025-11-10T20:15:48.683Z",
+          "LastModifiedDate": "2026-06-17T09:50:10.33Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124747",
+          "PkgID": "ssl_client@1.38.0-r9",
+          "PkgName": "ssl_client",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64\u0026distro=3.25.0",
+            "UID": "d8cdab734f446d92"
+          },
+          "InstalledVersion": "1.38.0-r9",
+          "FixedVersion": "1.38.0-r12",
+          "Status": "fixed",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124747",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:945fa7e0c88ca3beee17996b91668c369d0b4961cbd8b90bb6d0973be17e8bb8",
+          "Title": "busybox: Heap buffer overflow in wget FTP resume when the resume offset exceeds the reported file size",
+          "Description": "A flaw was found in BusyBox. When resuming a download over File Transfer Protocol (FTP), the wget utility fails to verify that the resume offset does not exceed the file size reported by the server, resulting in an integer calculation error. A malicious FTP server or an on-path network attacker can exploit this issue by returning crafted file size metadata, triggering a heap-based buffer overflow with attacker-controlled data. Successful exploitation may allow an attacker to execute arbitrary code or crash the application, resulting in a denial of service (DoS).",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-787"
+          ],
+          "VendorSeverity": {
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-124747",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2569520",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-124747",
+            "https://www.cve.org/CVERecord?id=CVE-2026-124747"
+          ],
+          "PublishedDate": "2026-11-10T13:18:22.343Z",
+          "LastModifiedDate": "2026-11-14T03:17:23.86Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38753",
+          "PkgID": "ssl_client@1.38.0-r9",
+          "PkgName": "ssl_client",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64\u0026distro=3.25.0",
+            "UID": "d8cdab734f446d92"
+          },
+          "InstalledVersion": "1.38.0-r9",
+          "FixedVersion": "1.38.0-r10",
+          "Status": "fixed",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38753",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:bc97b1a9b6124f8ba4f013c6ba07c58af157b7aa940c9a3d14708981aebc09f4",
+          "Title": "busybox: Busybox: Denial of Service via crafted AWK script in awk_sub() function",
+          "Description": "A use-after-free in the awk_sub() function (editors/awk.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted AWK script.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-416"
+          ],
+          "VendorSeverity": {
+            "azure": 2,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "http://busybox.com",
+            "https://access.redhat.com/security/cve/CVE-2026-38753",
+            "https://busybox.net",
+            "https://lists.busybox.net/pipermail/busybox/2026-June/092352.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-38753",
+            "https://www.cve.org/CVERecord?id=CVE-2026-38753"
+          ],
+          "PublishedDate": "2026-07-15T21:16:36.677Z",
+          "LastModifiedDate": "2026-07-20T16:16:58.763Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-38755",
+          "PkgID": "ssl_client@1.38.0-r9",
+          "PkgName": "ssl_client",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64\u0026distro=3.25.0",
+            "UID": "d8cdab734f446d92"
+          },
+          "InstalledVersion": "1.38.0-r9",
+          "FixedVersion": "1.38.0-r13",
+          "Status": "fixed",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-38755",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:208ee4793f7050be57729a29a7a540551679e51383884a011c0392ef26638325",
+          "Title": "busybox: Busybox: Denial of Service via heap overflow in evalcommand() function",
+          "Description": "A heap overflow in the evalcommand() function (shell/ash.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted input.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-674",
+            "CWE-122"
+          ],
+          "VendorSeverity": {
+            "azure": 3,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-38755",
+            "https://busybox.com",
+            "https://busybox.net",
+            "https://lists.busybox.net/pipermail/busybox/2026-June/092354.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-38755",
+            "https://www.cve.org/CVERecord?id=CVE-2026-38755"
+          ],
+          "PublishedDate": "2026-07-15T22:16:47.34Z",
+          "LastModifiedDate": "2026-07-20T16:16:59.113Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-60876",
+          "PkgID": "ssl_client@1.38.0-r9",
+          "PkgName": "ssl_client",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64\u0026distro=3.25.0",
+            "UID": "d8cdab734f446d92"
+          },
+          "InstalledVersion": "1.38.0-r9",
+          "FixedVersion": "1.38.0-r11",
+          "Status": "fixed",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-60876",
+          "DataSource": {
+            "ID": "alpine",
+            "Name": "Alpine Secdb",
+            "URL": "https://secdb.alpinelinux.org/"
+          },
+          "Fingerprint": "sha256:a30b71dad00e0925eed8af86af37ac9bf2db4f15c4c928bc0c20727cf58c0953",
+          "Title": "busybox: BusyBox wget: HTTP request-target allows header injection",
+          "Description": "BusyBox wget thru 1.3.7 accepted raw CR (0x0D)/LF (0x0A) and other C0 control bytes in the HTTP request-target (path/query), allowing the request line to be split and attacker-controlled headers to be injected. To preserve the HTTP/1.1 request-line shape METHOD SP request-target SP HTTP/1.1, a raw space (0x20) in the request-target must also be rejected (clients should use %20).",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-284"
+          ],
+          "VendorSeverity": {
+            "redhat": 1,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+              "V3Score": 5.4
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2025-60876",
+            "https://cert-portal.siemens.com/productcert/html/ssa-253495.html",
+            "https://gist.github.com/subyumatest/41554af6a72aedaacaec026adc311092",
+            "https://lists.busybox.net/pipermail/busybox/2025-November/091817.html",
+            "https://lists.busybox.net/pipermail/busybox/2025-November/091818.html",
+            "https://lists.busybox.net/pipermail/busybox/attachments/20250823/ccdc96ef/attachment-0001.htm",
+            "https://lists.busybox.net/pipermail/busybox/attachments/20250828/e7f90492/attachment.htm",
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-60876",
+            "https://www.cve.org/CVERecord?id=CVE-2025-60876"
+          ],
+          "PublishedDate": "2025-11-10T20:15:48.683Z",
+          "LastModifiedDate": "2026-06-17T09:50:10.33Z"
+        }
+      ]
+    },
+    {
+      "Target": "Node.js",
+      "Class": "lang-pkgs",
+      "Type": "node-pkg",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2026-137058",
+          "VendorIDs": [
+            "GHSA-r9w7-75q6-r884"
+          ],
+          "PkgID": "cron-parser@4.9.0",
+          "PkgName": "cron-parser",
+          "PkgPath": "usr/local/lib/node_modules/n8n/node_modules/.pnpm/cron-parser@4.9.0/node_modules/cron-parser/package.json",
+          "PkgIdentifier": {
+            "PURL": "pkg:npm/cron-parser@4.9.0",
+            "UID": "f8b9e3237f0f2b6d"
+          },
+          "InstalledVersion": "4.9.0",
+          "FixedVersion": "5.10.1",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-137058",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory npm",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+          },
+          "Fingerprint": "sha256:d3a2836801bd66bc95f90e1aa0fed241baa5a8cbb2bed961a007ec51b14f701b",
+          "Title": "cron-parser: Unbounded cron field expansion causes heap exhaustion (DoS) in `CronExpressionParser.parse()`",
+          "Description": "Cron-parser before 5.10.1 contains an unbounded memory allocation vulnerability in CronExpressionParser.parse() that allows unauthenticated attackers to exhaust memory by supplying oversized cron fields. Attackers can submit a roughly 1.6 MB expression of repeated wildcard tokens that expand into huge arrays, exhausting the V8 heap and crashing the Node.js process.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-770"
+          ],
+          "VendorSeverity": {
+            "ghsa": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 5.3
+            }
+          },
+          "References": [
+            "https://github.com/harrisiirak/cron-parser",
+            "https://github.com/harrisiirak/cron-parser/blob/v5.10.0/src/CronExpressionParser.ts#L399-L428",
+            "https://github.com/harrisiirak/cron-parser/commit/95bac55c58b88d1b40b25ce637d983fb59645a14",
+            "https://github.com/harrisiirak/cron-parser/pull/450",
+            "https://github.com/harrisiirak/cron-parser/releases/tag/v5.10.1",
+            "https://github.com/harrisiirak/cron-parser/security/advisories/GHSA-r9w7-75q6-r884",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-137058",
+            "https://www.vulncheck.com/advisories/cron-parser-through-5.10.0-unbounded-memory-allocation-via-cronexpressionparser-parse"
+          ],
+          "PublishedDate": "2026-11-25T20:18:39.5Z",
+          "LastModifiedDate": "2026-12-04T17:18:42.28Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-145164",
+          "VendorIDs": [
+            "GHSA-67qx-9g9r-35qr"
+          ],
+          "PkgID": "domutils@2.8.0",
+          "PkgName": "domutils",
+          "PkgPath": "usr/local/lib/node_modules/n8n/node_modules/.pnpm/domutils@2.8.0/node_modules/domutils/package.json",
+          "PkgIdentifier": {
+            "PURL": "pkg:npm/domutils@2.8.0",
+            "UID": "f29c8130ed31c716"
+          },
+          "InstalledVersion": "2.8.0",
+          "FixedVersion": "4.1.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145164",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory npm",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+          },
+          "Fingerprint": "sha256:04c77b4ed1b4b626468e96b1b09455f4fee422e8ae0f5dc4de5b2ed8d663eaad",
+          "Title": "domutils 2.8.0 before 4.1.0 contains a memory exhaustion vulnerability ...",
+          "Description": "domutils 2.8.0 before 4.1.0 contains a memory exhaustion vulnerability in getFeed() that allows remote attackers to crash Node.js processes by supplying feeds with nested items. Attackers can nest many item or entry elements around media:content elements, multiplying collected media objects and causing an uncatchable out-of-memory process termination.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-770"
+          ],
+          "VendorSeverity": {
+            "ghsa": 3
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://github.com/fb55/domutils",
+            "https://github.com/fb55/domutils/blob/v4.0.2/src/feeds.ts#L160-L175",
+            "https://github.com/fb55/domutils/blob/v4.0.2/src/feeds.ts#L210-L211",
+            "https://github.com/fb55/domutils/commit/d57784b5a89b71b56abd63e6d8e625b6f6df185b",
+            "https://github.com/fb55/domutils/pull/2409",
+            "https://github.com/fb55/domutils/releases/tag/v4.1.0",
+            "https://github.com/fb55/domutils/security/advisories/GHSA-67qx-9g9r-35qr",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-145164",
+            "https://www.vulncheck.com/advisories/domutils-2.8.0-before-4.1.0-memory-exhaustion-via-getfeed-nested-feed-items"
+          ],
+          "PublishedDate": "2026-12-04T17:19:48.373Z",
+          "LastModifiedDate": "2026-12-09T07:22:13.177Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-145165",
+          "VendorIDs": [
+            "GHSA-42h4-gpjh-8xhf"
+          ],
+          "PkgID": "domutils@2.8.0",
+          "PkgName": "domutils",
+          "PkgPath": "usr/local/lib/node_modules/n8n/node_modules/.pnpm/domutils@2.8.0/node_modules/domutils/package.json",
+          "PkgIdentifier": {
+            "PURL": "pkg:npm/domutils@2.8.0",
+            "UID": "f29c8130ed31c716"
+          },
+          "InstalledVersion": "2.8.0",
+          "FixedVersion": "4.1.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145165",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory npm",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+          },
+          "Fingerprint": "sha256:ce5b77be9aeb1c1a3ada225e1198f9f3eb557316174685df747bb230992063a8",
+          "Title": "domutils 1.3.0 before 4.1.0 contains an inefficient algorithm in remov ...",
+          "Description": "domutils 1.3.0 before 4.1.0 contains an inefficient algorithm in removeSubsets() that allows remote attackers to cause CPU exhaustion by supplying documents with many nested or sibling nodes. Attackers can submit crafted HTML or XML processed by css-select selectAll() or cheerio find() to block the Node.js event loop for seconds.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-407"
+          ],
+          "VendorSeverity": {
+            "ghsa": 3
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://github.com/fb55/domutils",
+            "https://github.com/fb55/domutils/blob/v4.0.2/src/helpers.ts#L11-L40",
+            "https://github.com/fb55/domutils/commit/2c13c4f8db7838447659608e876099a8d1a28181",
+            "https://github.com/fb55/domutils/commit/2c9cac0f3f6905cd91277b82493f1b13d921a1eb",
+            "https://github.com/fb55/domutils/pull/2313",
+            "https://github.com/fb55/domutils/releases/tag/v4.1.0",
+            "https://github.com/fb55/domutils/security/advisories/GHSA-42h4-gpjh-8xhf",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-145165",
+            "https://www.vulncheck.com/advisories/domutils-1.3.0-before-4.1.0-denial-of-service-via-removesubsets-inefficient-algorithm"
+          ],
+          "PublishedDate": "2026-12-04T17:19:48.563Z",
+          "LastModifiedDate": "2026-12-04T20:19:29.477Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-145158",
+          "VendorIDs": [
+            "GHSA-pvqx-4ghw-x6gp"
+          ],
+          "PkgID": "domutils@2.8.0",
+          "PkgName": "domutils",
+          "PkgPath": "usr/local/lib/node_modules/n8n/node_modules/.pnpm/domutils@2.8.0/node_modules/domutils/package.json",
+          "PkgIdentifier": {
+            "PURL": "pkg:npm/domutils@2.8.0",
+            "UID": "f29c8130ed31c716"
+          },
+          "InstalledVersion": "2.8.0",
+          "FixedVersion": "4.1.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145158",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory npm",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+          },
+          "Fingerprint": "sha256:3a5173d25fb19847e50b90eb5e22d4a8d21131a3b4be76f08ed63ec2cafaf174",
+          "Title": "domutils 1.5.0 before 4.1.0 contains a denial of service vulnerability ...",
+          "Description": "domutils 1.5.0 before 4.1.0 contains a denial of service vulnerability in compareDocumentPosition() that takes quadratic time when building ancestor chains with unshift(). Attackers can supply HTML or XML documents with deeply nested elements that applications compare or sort via uniqueSort() to block the Node.js event loop.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-407"
+          ],
+          "VendorSeverity": {
+            "ghsa": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 5.3
+            }
+          },
+          "References": [
+            "https://github.com/fb55/domutils",
+            "https://github.com/fb55/domutils/blob/v4.0.2/src/helpers.ts#L79-L99",
+            "https://github.com/fb55/domutils/commit/560a8d1886b8ac28872432b3bb368c19930a6c8f",
+            "https://github.com/fb55/domutils/pull/2407",
+            "https://github.com/fb55/domutils/releases/tag/v4.1.0",
+            "https://github.com/fb55/domutils/security/advisories/GHSA-pvqx-4ghw-x6gp",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-145158",
+            "https://www.vulncheck.com/advisories/domutils-1.5.0-before-4.1.0-denial-of-service-via-comparedocumentposition"
+          ],
+          "PublishedDate": "2026-12-04T17:19:47.253Z",
+          "LastModifiedDate": "2026-12-09T07:22:11.437Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-145166",
+          "VendorIDs": [
+            "GHSA-5pwf-qwq7-cwxj"
+          ],
+          "PkgID": "domutils@2.8.0",
+          "PkgName": "domutils",
+          "PkgPath": "usr/local/lib/node_modules/n8n/node_modules/.pnpm/domutils@2.8.0/node_modules/domutils/package.json",
+          "PkgIdentifier": {
+            "PURL": "pkg:npm/domutils@2.8.0",
+            "UID": "f29c8130ed31c716"
+          },
+          "InstalledVersion": "2.8.0",
+          "FixedVersion": "4.1.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145166",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory npm",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+          },
+          "Fingerprint": "sha256:685736c0dda082fb7ec37e562f1fe7afbd3b541eebd795b435d0fa4ca617974b",
+          "Title": "domutils 1.0.0 before 4.1.0 contains an uncontrolled recursion vulnera ...",
+          "Description": "domutils 1.0.0 before 4.1.0 contains an uncontrolled recursion vulnerability in findOne(), existsOne() and getElementById() that allows attackers to exhaust the call stack with deeply nested documents. Attackers can supply HTML or XML with about 20,000 nested elements to trigger a RangeError, causing request failures or process termination.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-674"
+          ],
+          "VendorSeverity": {
+            "ghsa": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 5.3
+            }
+          },
+          "References": [
+            "https://github.com/fb55/domutils",
+            "https://github.com/fb55/domutils/blob/v4.0.2/src/querying.ts#L93-L129",
+            "https://github.com/fb55/domutils/commit/687bf59247f6929ee3ec86fac95dd26dcb28a017",
+            "https://github.com/fb55/domutils/commit/ac3ba78ab40b6d7627e3d33fc684ab9719626782",
+            "https://github.com/fb55/domutils/pull/2406",
+            "https://github.com/fb55/domutils/releases/tag/v4.1.0",
+            "https://github.com/fb55/domutils/security/advisories/GHSA-5pwf-qwq7-cwxj",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-145166",
+            "https://www.vulncheck.com/advisories/domutils-1.0.0-before-4.1.0-stack-overflow-via-uncontrolled-recursion-in-findone"
+          ],
+          "PublishedDate": "2026-12-04T17:19:48.747Z",
+          "LastModifiedDate": "2026-12-07T17:17:51.327Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-145167",
+          "VendorIDs": [
+            "GHSA-f3vc-4w2g-4762"
+          ],
+          "PkgID": "domutils@2.8.0",
+          "PkgName": "domutils",
+          "PkgPath": "usr/local/lib/node_modules/n8n/node_modules/.pnpm/domutils@2.8.0/node_modules/domutils/package.json",
+          "PkgIdentifier": {
+            "PURL": "pkg:npm/domutils@2.8.0",
+            "UID": "f29c8130ed31c716"
+          },
+          "InstalledVersion": "2.8.0",
+          "FixedVersion": "4.1.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145167",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory npm",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+          },
+          "Fingerprint": "sha256:7ce5dc13c5028f859da51990a68db540e66ee49592ab82f831ec2a55610543dd",
+          "Title": "domutils 1.1.0 before 4.1.0 contains an uncontrolled recursion vulnera ...",
+          "Description": "domutils 1.1.0 before 4.1.0 contains an uncontrolled recursion vulnerability in getText(), textContent() and innerText() in src/stringify.ts that allows attackers to exhaust the call stack. Attackers can supply HTML or XML documents with about 10,000 nested levels to trigger a RangeError, failing requests or terminating the Node.js process.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-674"
+          ],
+          "VendorSeverity": {
+            "ghsa": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 5.3
+            }
+          },
+          "References": [
+            "https://github.com/fb55/domutils",
+            "https://github.com/fb55/domutils/blob/v4.0.2/src/stringify.ts#L50-L90",
+            "https://github.com/fb55/domutils/commit/22fd0ad6c58ef9d2e35363310dc4976c767952eb",
+            "https://github.com/fb55/domutils/pull/2408",
+            "https://github.com/fb55/domutils/releases/tag/v4.1.0",
+            "https://github.com/fb55/domutils/security/advisories/GHSA-f3vc-4w2g-4762",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-145167",
+            "https://www.vulncheck.com/advisories/domutils-1.1.0-before-4.1.0-stack-overflow-via-gettext-uncontrolled-recursion"
+          ],
+          "PublishedDate": "2026-12-04T17:19:48.93Z",
+          "LastModifiedDate": "2026-12-04T18:29:11.153Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-145164",
+          "VendorIDs": [
+            "GHSA-67qx-9g9r-35qr"
+          ],
+          "PkgID": "domutils@3.2.2",
+          "PkgName": "domutils",
+          "PkgPath": "usr/local/lib/node_modules/n8n/node_modules/.pnpm/domutils@3.2.2/node_modules/domutils/package.json",
+          "PkgIdentifier": {
+            "PURL": "pkg:npm/domutils@3.2.2",
+            "UID": "1f22100dfeedd5d7"
+          },
+          "InstalledVersion": "3.2.2",
+          "FixedVersion": "4.1.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145164",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory npm",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+          },
+          "Fingerprint": "sha256:3fa56f8a4660303b66b4e57db7b63503e69942829f17525d9a274b1075225952",
+          "Title": "domutils 2.8.0 before 4.1.0 contains a memory exhaustion vulnerability ...",
+          "Description": "domutils 2.8.0 before 4.1.0 contains a memory exhaustion vulnerability in getFeed() that allows remote attackers to crash Node.js processes by supplying feeds with nested items. Attackers can nest many item or entry elements around media:content elements, multiplying collected media objects and causing an uncatchable out-of-memory process termination.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-770"
+          ],
+          "VendorSeverity": {
+            "ghsa": 3
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://github.com/fb55/domutils",
+            "https://github.com/fb55/domutils/blob/v4.0.2/src/feeds.ts#L160-L175",
+            "https://github.com/fb55/domutils/blob/v4.0.2/src/feeds.ts#L210-L211",
+            "https://github.com/fb55/domutils/commit/d57784b5a89b71b56abd63e6d8e625b6f6df185b",
+            "https://github.com/fb55/domutils/pull/2409",
+            "https://github.com/fb55/domutils/releases/tag/v4.1.0",
+            "https://github.com/fb55/domutils/security/advisories/GHSA-67qx-9g9r-35qr",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-145164",
+            "https://www.vulncheck.com/advisories/domutils-2.8.0-before-4.1.0-memory-exhaustion-via-getfeed-nested-feed-items"
+          ],
+          "PublishedDate": "2026-12-04T17:19:48.373Z",
+          "LastModifiedDate": "2026-12-09T07:22:13.177Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-145165",
+          "VendorIDs": [
+            "GHSA-42h4-gpjh-8xhf"
+          ],
+          "PkgID": "domutils@3.2.2",
+          "PkgName": "domutils",
+          "PkgPath": "usr/local/lib/node_modules/n8n/node_modules/.pnpm/domutils@3.2.2/node_modules/domutils/package.json",
+          "PkgIdentifier": {
+            "PURL": "pkg:npm/domutils@3.2.2",
+            "UID": "1f22100dfeedd5d7"
+          },
+          "InstalledVersion": "3.2.2",
+          "FixedVersion": "4.1.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145165",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory npm",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+          },
+          "Fingerprint": "sha256:288c11964c99ff0fd27c9f72026e850387a0323fdc611e61e2c338a3d8760f09",
+          "Title": "domutils 1.3.0 before 4.1.0 contains an inefficient algorithm in remov ...",
+          "Description": "domutils 1.3.0 before 4.1.0 contains an inefficient algorithm in removeSubsets() that allows remote attackers to cause CPU exhaustion by supplying documents with many nested or sibling nodes. Attackers can submit crafted HTML or XML processed by css-select selectAll() or cheerio find() to block the Node.js event loop for seconds.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-407"
+          ],
+          "VendorSeverity": {
+            "ghsa": 3
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://github.com/fb55/domutils",
+            "https://github.com/fb55/domutils/blob/v4.0.2/src/helpers.ts#L11-L40",
+            "https://github.com/fb55/domutils/commit/2c13c4f8db7838447659608e876099a8d1a28181",
+            "https://github.com/fb55/domutils/commit/2c9cac0f3f6905cd91277b82493f1b13d921a1eb",
+            "https://github.com/fb55/domutils/pull/2313",
+            "https://github.com/fb55/domutils/releases/tag/v4.1.0",
+            "https://github.com/fb55/domutils/security/advisories/GHSA-42h4-gpjh-8xhf",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-145165",
+            "https://www.vulncheck.com/advisories/domutils-1.3.0-before-4.1.0-denial-of-service-via-removesubsets-inefficient-algorithm"
+          ],
+          "PublishedDate": "2026-12-04T17:19:48.563Z",
+          "LastModifiedDate": "2026-12-04T20:19:29.477Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-145158",
+          "VendorIDs": [
+            "GHSA-pvqx-4ghw-x6gp"
+          ],
+          "PkgID": "domutils@3.2.2",
+          "PkgName": "domutils",
+          "PkgPath": "usr/local/lib/node_modules/n8n/node_modules/.pnpm/domutils@3.2.2/node_modules/domutils/package.json",
+          "PkgIdentifier": {
+            "PURL": "pkg:npm/domutils@3.2.2",
+            "UID": "1f22100dfeedd5d7"
+          },
+          "InstalledVersion": "3.2.2",
+          "FixedVersion": "4.1.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145158",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory npm",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+          },
+          "Fingerprint": "sha256:1876bdf8cd74817ab56ed5e32db48f1284594eac2205bc43c57c57a2433b5884",
+          "Title": "domutils 1.5.0 before 4.1.0 contains a denial of service vulnerability ...",
+          "Description": "domutils 1.5.0 before 4.1.0 contains a denial of service vulnerability in compareDocumentPosition() that takes quadratic time when building ancestor chains with unshift(). Attackers can supply HTML or XML documents with deeply nested elements that applications compare or sort via uniqueSort() to block the Node.js event loop.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-407"
+          ],
+          "VendorSeverity": {
+            "ghsa": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 5.3
+            }
+          },
+          "References": [
+            "https://github.com/fb55/domutils",
+            "https://github.com/fb55/domutils/blob/v4.0.2/src/helpers.ts#L79-L99",
+            "https://github.com/fb55/domutils/commit/560a8d1886b8ac28872432b3bb368c19930a6c8f",
+            "https://github.com/fb55/domutils/pull/2407",
+            "https://github.com/fb55/domutils/releases/tag/v4.1.0",
+            "https://github.com/fb55/domutils/security/advisories/GHSA-pvqx-4ghw-x6gp",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-145158",
+            "https://www.vulncheck.com/advisories/domutils-1.5.0-before-4.1.0-denial-of-service-via-comparedocumentposition"
+          ],
+          "PublishedDate": "2026-12-04T17:19:47.253Z",
+          "LastModifiedDate": "2026-12-09T07:22:11.437Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-145166",
+          "VendorIDs": [
+            "GHSA-5pwf-qwq7-cwxj"
+          ],
+          "PkgID": "domutils@3.2.2",
+          "PkgName": "domutils",
+          "PkgPath": "usr/local/lib/node_modules/n8n/node_modules/.pnpm/domutils@3.2.2/node_modules/domutils/package.json",
+          "PkgIdentifier": {
+            "PURL": "pkg:npm/domutils@3.2.2",
+            "UID": "1f22100dfeedd5d7"
+          },
+          "InstalledVersion": "3.2.2",
+          "FixedVersion": "4.1.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145166",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory npm",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+          },
+          "Fingerprint": "sha256:458904978034fd9d2868a8e24a73703176161c7391093d51dede3a21c0b4b195",
+          "Title": "domutils 1.0.0 before 4.1.0 contains an uncontrolled recursion vulnera ...",
+          "Description": "domutils 1.0.0 before 4.1.0 contains an uncontrolled recursion vulnerability in findOne(), existsOne() and getElementById() that allows attackers to exhaust the call stack with deeply nested documents. Attackers can supply HTML or XML with about 20,000 nested elements to trigger a RangeError, causing request failures or process termination.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-674"
+          ],
+          "VendorSeverity": {
+            "ghsa": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 5.3
+            }
+          },
+          "References": [
+            "https://github.com/fb55/domutils",
+            "https://github.com/fb55/domutils/blob/v4.0.2/src/querying.ts#L93-L129",
+            "https://github.com/fb55/domutils/commit/687bf59247f6929ee3ec86fac95dd26dcb28a017",
+            "https://github.com/fb55/domutils/commit/ac3ba78ab40b6d7627e3d33fc684ab9719626782",
+            "https://github.com/fb55/domutils/pull/2406",
+            "https://github.com/fb55/domutils/releases/tag/v4.1.0",
+            "https://github.com/fb55/domutils/security/advisories/GHSA-5pwf-qwq7-cwxj",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-145166",
+            "https://www.vulncheck.com/advisories/domutils-1.0.0-before-4.1.0-stack-overflow-via-uncontrolled-recursion-in-findone"
+          ],
+          "PublishedDate": "2026-12-04T17:19:48.747Z",
+          "LastModifiedDate": "2026-12-07T17:17:51.327Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-145167",
+          "VendorIDs": [
+            "GHSA-f3vc-4w2g-4762"
+          ],
+          "PkgID": "domutils@3.2.2",
+          "PkgName": "domutils",
+          "PkgPath": "usr/local/lib/node_modules/n8n/node_modules/.pnpm/domutils@3.2.2/node_modules/domutils/package.json",
+          "PkgIdentifier": {
+            "PURL": "pkg:npm/domutils@3.2.2",
+            "UID": "1f22100dfeedd5d7"
+          },
+          "InstalledVersion": "3.2.2",
+          "FixedVersion": "4.1.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145167",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory npm",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+          },
+          "Fingerprint": "sha256:76905851eef2404ed2958e2ae5776a119ec88a62bd6d542d2f468cbe570ec185",
+          "Title": "domutils 1.1.0 before 4.1.0 contains an uncontrolled recursion vulnera ...",
+          "Description": "domutils 1.1.0 before 4.1.0 contains an uncontrolled recursion vulnerability in getText(), textContent() and innerText() in src/stringify.ts that allows attackers to exhaust the call stack. Attackers can supply HTML or XML documents with about 10,000 nested levels to trigger a RangeError, failing requests or terminating the Node.js process.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-674"
+          ],
+          "VendorSeverity": {
+            "ghsa": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 5.3
+            }
+          },
+          "References": [
+            "https://github.com/fb55/domutils",
+            "https://github.com/fb55/domutils/blob/v4.0.2/src/stringify.ts#L50-L90",
+            "https://github.com/fb55/domutils/commit/22fd0ad6c58ef9d2e35363310dc4976c767952eb",
+            "https://github.com/fb55/domutils/pull/2408",
+            "https://github.com/fb55/domutils/releases/tag/v4.1.0",
+            "https://github.com/fb55/domutils/security/advisories/GHSA-f3vc-4w2g-4762",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-145167",
+            "https://www.vulncheck.com/advisories/domutils-1.1.0-before-4.1.0-stack-overflow-via-gettext-uncontrolled-recursion"
+          ],
+          "PublishedDate": "2026-12-04T17:19:48.93Z",
+          "LastModifiedDate": "2026-12-04T18:29:11.153Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-145168",
+          "VendorIDs": [
+            "GHSA-qx47-vpjg-465w"
+          ],
+          "PkgID": "domutils@3.2.2",
+          "PkgName": "domutils",
+          "PkgPath": "usr/local/lib/node_modules/n8n/node_modules/.pnpm/domutils@3.2.2/node_modules/domutils/package.json",
+          "PkgIdentifier": {
+            "PURL": "pkg:npm/domutils@3.2.2",
+            "UID": "1f22100dfeedd5d7"
+          },
+          "InstalledVersion": "3.2.2",
+          "FixedVersion": "4.1.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145168",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory npm",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+          },
+          "Fingerprint": "sha256:13729b8f333e74ae63a54fdd078984e067563bb654ac056157502b2f32fa50bc",
+          "Title": "domutils 3.1.0 before 4.1.0 contains a quadratic-time denial of servic ...",
+          "Description": "domutils 3.1.0 before 4.1.0 contains a quadratic-time denial of service vulnerability in find() and findAll() caused by stack handling with unshift() and shift(). Attackers can supply deeply nested HTML or XML documents searched via filter(), getElements(), or getElementsByTagName() to block the Node.js event loop.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-407"
+          ],
+          "VendorSeverity": {
+            "ghsa": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 5.3
+            }
+          },
+          "References": [
+            "https://github.com/fb55/domutils",
+            "https://github.com/fb55/domutils/blob/v4.0.2/src/querying.ts#L141-L172",
+            "https://github.com/fb55/domutils/blob/v4.0.2/src/querying.ts#L38-L81",
+            "https://github.com/fb55/domutils/commit/9bf76267f13407d77bbad7da06907876af3aed30",
+            "https://github.com/fb55/domutils/pull/2406",
+            "https://github.com/fb55/domutils/releases/tag/v4.1.0",
+            "https://github.com/fb55/domutils/security/advisories/GHSA-qx47-vpjg-465w",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-145168",
+            "https://www.vulncheck.com/advisories/domutils-3.1.0-before-4.1.0-denial-of-service-via-find-and-findall"
+          ],
+          "PublishedDate": "2026-12-04T17:19:49.107Z",
+          "LastModifiedDate": "2026-12-09T07:22:14.433Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-154431",
+          "VendorIDs": [
+            "GHSA-fchq-xxfc-3c5m"
+          ],
+          "PkgID": "hono@4.13.24",
+          "PkgName": "hono",
+          "PkgPath": "usr/local/lib/node_modules/n8n/node_modules/.pnpm/hono@4.13.24/node_modules/hono/package.json",
+          "PkgIdentifier": {
+            "PURL": "pkg:npm/hono@4.13.24",
+            "UID": "16002808cc21905d"
+          },
+          "InstalledVersion": "4.13.24",
+          "FixedVersion": "4.13.26",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-154431",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory npm",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+          },
+          "Fingerprint": "sha256:1224aaefe002e90e23ef36768c1cff435ee4bf0b8cde7d01746454dc5ccb09ba",
+          "Title": "Hono: AWS Lambda adapters put the `Host` header into the request URL without a check, leading to path confusion behind an Application Load Balancer",
+          "Description": "Hono before 4.13.26, and @hono/aws-lambda and @hono/lambda-edge before 1.0.3, contain a path confusion vulnerability that allows remote unauthenticated attackers to alter request routing by injecting characters into the Host header. Attackers can send a Host value like x/admin# through an Application Load Balancer so requests are routed to /admin, bypassing path-based access restrictions.",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-20"
+          ],
+          "VendorSeverity": {
+            "ghsa": 1
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+              "V3Score": 3.7
+            }
+          },
+          "References": [
+            "https://github.com/honojs/hono",
+            "https://github.com/honojs/hono/blob/44b51ce9995b297365f7808f5c3bf47d52973ecb/src/adapter/aws-lambda/handler.ts#L347-L352",
+            "https://github.com/honojs/hono/commit/1639ded0ea69a47cf157c768c6f179c479e69015",
+            "https://github.com/honojs/hono/commit/dac2420fa00e7fdc586e739b9e31ad7ad0267896",
+            "https://github.com/honojs/hono/releases/tag/@hono/aws-lambda@1.0.3",
+            "https://github.com/honojs/hono/releases/tag/@hono/lambda-edge@1.0.3",
+            "https://github.com/honojs/hono/releases/tag/v4.13.26",
+            "https://github.com/honojs/hono/security/advisories/GHSA-fchq-xxfc-3c5m",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-154431",
+            "https://www.vulncheck.com/advisories/hono-before-4.13.26-aws-lambda-adapter-path-confusion-via-host-header"
+          ],
+          "PublishedDate": "2026-12-16T21:22:28.28Z",
+          "LastModifiedDate": "2026-12-17T22:03:10.57Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-133245",
+          "VendorIDs": [
+            "GHSA-wp8c-jm64-5g84"
+          ],
+          "PkgID": "parse5@7.3.0",
+          "PkgName": "parse5",
+          "PkgPath": "usr/local/lib/node_modules/n8n/node_modules/.pnpm/parse5@7.3.0/node_modules/parse5/package.json",
+          "PkgIdentifier": {
+            "PURL": "pkg:npm/parse5@7.3.0",
+            "UID": "fd9ad1c660237d14"
+          },
+          "InstalledVersion": "7.3.0",
+          "FixedVersion": "8.1.1",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-133245",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory npm",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+          },
+          "Fingerprint": "sha256:11f82347e3bd1bb76bdbb93e20c4011e298971353a21b7d2d5a20db92cf6055b",
+          "Title": "parse5: parse5: Denial of Service via malformed Unicode surrogate input",
+          "Description": "parse5 7.0.0 before 8.1.1 contains an uncaught exception vulnerability in Preprocessor#_processSurrogate that allows remote attackers to crash applications by supplying two consecutive low surrogates. Attackers can submit input such as U+DC00 U+DC00, which decodes to out-of-range code point 0x110000 and throws a RangeError from parse, parseFragment, or streaming parsers, crashing Node.js processes.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-248"
+          ],
+          "VendorSeverity": {
+            "ghsa": 3,
+            "redhat": 3
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+              "V3Score": 7.5,
+              "V40Score": 8.7
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-133245",
+            "https://github.com/inikulin/parse5",
+            "https://github.com/inikulin/parse5/blob/v8.1.0/packages/parse5/lib/tokenizer/preprocessor.ts#L80-L93",
+            "https://github.com/inikulin/parse5/commit/9b57bf87db292b54337554d2fd21b2a54f0f1a36",
+            "https://github.com/inikulin/parse5/pull/1921",
+            "https://github.com/inikulin/parse5/releases/tag/v8.1.1",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-133245",
+            "https://www.cve.org/CVERecord?id=CVE-2026-133245",
+            "https://www.vulncheck.com/advisories/parse5-7.0.0-before-8.1.1-denial-of-service-via-preprocessor-processsurrogate"
+          ],
+          "PublishedDate": "2026-11-19T16:21:28.007Z",
+          "LastModifiedDate": "2026-11-24T20:38:28.417Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-144684",
+          "VendorIDs": [
+            "GHSA-67xj-gfww-g738"
+          ],
+          "PkgID": "postcss-selector-parser@7.1.6",
+          "PkgName": "postcss-selector-parser",
+          "PkgPath": "usr/local/lib/node_modules/npm/node_modules/postcss-selector-parser/package.json",
+          "PkgIdentifier": {
+            "PURL": "pkg:npm/postcss-selector-parser@7.1.6",
+            "UID": "3c5d0ecaf7fde167"
+          },
+          "InstalledVersion": "7.1.6",
+          "FixedVersion": "6.1.6, 7.1.8",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-144684",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory npm",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+          },
+          "Fingerprint": "sha256:8385dc4bdd5a7bc105b119f0db8fbb0d6791c754b70e7154aa2a7bb522e57d12",
+          "Title": "postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion",
+          "Description": "postcss-selector-parser before 6.1.6 and 7.x before 7.1.8 contains a denial of service vulnerability that allows remote attackers to exhaust CPU through quadratic-time selector parsing in src/parser.js. Attackers can supply tens of kilobytes of crafted selectors exploiting splitWord(), space(), parenthesis handling, or cssesc backslash escaping to block the Node.js event loop for seconds.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-407"
+          ],
+          "VendorSeverity": {
+            "ghsa": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.9
+            }
+          },
+          "References": [
+            "https://github.com/postcss/postcss-selector-parser",
+            "https://github.com/postcss/postcss-selector-parser/blob/7.1.7/src/parser.js#L1005",
+            "https://github.com/postcss/postcss-selector-parser/blob/7.1.7/src/parser.js#L936",
+            "https://github.com/postcss/postcss-selector-parser/commit/6e311aa71c1eff5423b79ad662b376755cfa4e65",
+            "https://github.com/postcss/postcss-selector-parser/commit/71504d19170efeb57f3693c8dbdb86d8584d6278",
+            "https://github.com/postcss/postcss-selector-parser/releases/tag/6.1.6",
+            "https://github.com/postcss/postcss-selector-parser/releases/tag/7.1.8",
+            "https://github.com/postcss/postcss-selector-parser/security/advisories/GHSA-67xj-gfww-g738",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-144684",
+            "https://www.vulncheck.com/advisories/postcss-selector-parser-before-6.1.6-and-7.1.8-quadratic-time-parsing-denial-of-service"
+          ],
+          "PublishedDate": "2026-12-04T02:17:15.5Z",
+          "LastModifiedDate": "2026-12-04T16:12:31.02Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-127109",
+          "VendorIDs": [
+            "GHSA-fc4x-77cm-c82f"
+          ],
+          "PkgID": "promzard@3.0.1",
+          "PkgName": "promzard",
+          "PkgPath": "usr/local/lib/node_modules/npm/node_modules/promzard/package.json",
+          "PkgIdentifier": {
+            "PURL": "pkg:npm/promzard@3.0.1",
+            "UID": "5df1e06ffd94fafc"
+          },
+          "InstalledVersion": "3.0.1",
+          "Status": "affected",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-127109",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory npm",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+          },
+          "Fingerprint": "sha256:93a5989027d91d82f9a7f389e5e645fb0d677ab0e9d70f167e5b8b130b955914",
+          "Title": "promzard context property names allow JavaScript code injection",
+          "Description": "A code injection vulnerability in promzard’s template-loading functionality allows an attacker who can control property names in the context object (ctx) to execute arbitrary code with the privileges of the Node.js process. The library inserts context property names into a generated function’s parameter list without validation or escaping and evaluates the resulting source using `vm.runInThisContext()`. A crafted property name can escape the parameter list and inject JavaScript code, even when the template file is fully trusted.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-94"
+          ],
+          "VendorSeverity": {
+            "ghsa": 3
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+              "V3Score": 8.1
+            }
+          },
+          "References": [
+            "https://github.com/npm/promzard",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-127109",
+            "https://www.kb.cert.org/vuls/id/685399"
+          ],
+          "PublishedDate": "2026-11-12T16:19:07.097Z",
+          "LastModifiedDate": "2026-11-16T17:17:30.983Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-137201",
+          "VendorIDs": [
+            "GHSA-rfgr-cjwv-66j6"
+          ],
+          "PkgID": "semver@7.7.3",
+          "PkgName": "semver",
+          "PkgPath": "usr/local/lib/node_modules/n8n/node_modules/.pnpm/semver@7.7.3/node_modules/semver/package.json",
+          "PkgIdentifier": {
+            "PURL": "pkg:npm/semver@7.7.3",
+            "UID": "d6ed5938a880a3d1"
+          },
+          "InstalledVersion": "7.7.3",
+          "FixedVersion": "5.7.3, 6.3.2, 7.8.6",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-137201",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory npm",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+          },
+          "Fingerprint": "sha256:39d8b4e334f013fec8c35323c6cd9e911c610b30b98257bc9d05d62a53ae8a66",
+          "Title": "node-semver is the semver parser for node. Prior to versions 5.7.3, 6. ...",
+          "Description": "node-semver is the semver parser for node. Prior to versions 5.7.3, 6.3.2, and 7.8.6, parsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process. The impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process. Applications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions. The reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,000 characters. These measurements depend on the runtime and hardware; 16,000 characters is not a guaranteed safe cutoff. Applications that only process trusted ranges, or enforce a sufficiently small range-length limit before parsing, are not exposed to this attack. The fixes in versions 5.7.3, 6.3.2, and 7.8.6 replace the affected regex-based comparator whitespace normalization with a scanner. The existing exported regular expressions are unchanged. As a workaround, reject untrusted range strings that exceed an application-appropriate length limit before calling any range-parsing API. For applications that only need short ranges, a limit of 256 characters is one option. Choose a limit that accommodates legitimate inputs; do not truncate ranges, because truncation can change their meaning.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "VendorSeverity": {
+            "ghsa": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 6.2
+            }
+          },
+          "References": [
+            "https://github.com/npm/node-semver",
+            "https://github.com/npm/node-semver/commit/69b305d8a243c1ae9e0982dbe67217ab2bb9474b",
+            "https://github.com/npm/node-semver/commit/722700169ff904de775fb1b2b09dce700ff050b8",
+            "https://github.com/npm/node-semver/commit/f4ed953b48d187cf373b14541f4ced5710dc7fc6",
+            "https://github.com/npm/node-semver/pull/918",
+            "https://github.com/npm/node-semver/pull/925",
+            "https://github.com/npm/node-semver/pull/927",
+            "https://github.com/npm/node-semver/releases/tag/v5.7.3",
+            "https://github.com/npm/node-semver/releases/tag/v6.3.2",
+            "https://github.com/npm/node-semver/releases/tag/v7.8.6",
+            "https://github.com/npm/node-semver/security/advisories/GHSA-rfgr-cjwv-66j6",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-137201"
+          ],
+          "PublishedDate": "2026-12-15T18:17:52.657Z",
+          "LastModifiedDate": "2026-12-18T21:55:18.98Z"
+        }
+      ]
+    },
+    {
+      "Target": "usr/local/lib/node_modules/n8n/node_modules/@napi-rs/canvas-linux-arm64-musl/sbom.cdx.json",
+      "Class": "lang-pkgs",
+      "Type": "cargo"
+    },
+    {
+      "Target": "usr/local/lib/node_modules/n8n/node_modules/@napi-rs/canvas-linux-x64-musl/sbom.cdx.json",
+      "Class": "lang-pkgs",
+      "Type": "cargo"
+    }
+  ]
+}

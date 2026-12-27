@@ -1,0 +1,22 @@
+{
+  "target": "provider-check",
+  "round": 1,
+  "utc": "2026-12-26T18:34:59.4457246Z",
+  "seconds": 70.42,
+  "command": "docker build --target provider-check --progress=plain --output=type=cacheonly --no-cache-filter provider-check --build-arg T5_REALTIME=1 -f t3/Dockerfile .",
+  "exit": 0,
+  "canaryDetected": false,
+  "passed": true,
+  "checks": [
+    "#44 9.261 T6 migration round trip PASS",
+    "#44 13.11 MinIO checksum rejection, signed conditional header and anonymous read denial PASS",
+    "#44 15.78 Role gates, forged fields, storage pinning, rollback and 20 confirmations PASS",
+    "#44 18.60 R1 signed WF-01 handoff, 20 duplicate deliveries, single durable job and lost response PASS",
+    "#44 19.46 V1 replacement role matrix, acknowledgement, stale pointer and supersession PASS",
+    "#44 21.56 V2 missing/null, duplicate generations, delete marker, checksum, size and swapped bytes PASS",
+    "#44 21.85 Versioning gate, receipt replay without storage and revoked uploader PASS",
+    "#44 52.10 R2 real dispatcher recovery 30.21s PASS",
+    "#44 53.53 R2 redispatch and single acceptance after timeout PASS",
+    "#44 63.90 Chromium PDF upload and acknowledged replacement PASS"
+  ]
+}

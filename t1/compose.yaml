@@ -1,0 +1,104 @@
+name: trustops-t1
+networks:
+  lab:
+    internal: true
+  update:
+volumes:
+  signatures:
+secrets:
+  pg_password:
+    file: ./private/pg_password
+  minio_password:
+    file: ./private/minio_password
+  n8n_key:
+    file: ./private/n8n_key
+
+x-lab: &lab
+  networks: [lab]
+  security_opt: ["no-new-privileges:true"]
+  stop_grace_period: 90s
+  restart: "no"
+  pids_limit: 256
+
+x-workflow: &workflow
+  <<: *lab
+  secrets: [n8n_key]
+  environment:
+    N8N_ENCRYPTION_KEY_FILE: /run/secrets/n8n_key
+    N8N_DIAGNOSTICS_ENABLED: "false"
+    N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+    N8N_TEMPLATES_ENABLED: "false"
+    EXECUTIONS_DATA_SAVE_ON_ERROR: none
+    EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
+    EXECUTIONS_DATA_SAVE_MANUAL_EXECUTIONS: "false"
+  mem_limit: 768m
+
+services:
+  postgres:
+    <<: *lab
+    image: pgvector/pgvector:0.8.7-pg18@sha256:38681dc6eaf55308e2a4c6de392d131652dcfac70e1263e35cd9b5ea3fe39782
+    secrets: [pg_password]
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
+      POSTGRES_DB: synthetic
+    healthcheck:
+      test: ["CMD", "psql", "-U", "postgres", "-d", "synthetic", "-c", "SELECT 1"]
+      interval: 3s
+      retries: 30
+    mem_limit: 384m
+  mail:
+    <<: *lab
+    image: axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
+    mem_limit: 128m
+  identity:
+    <<: *lab
+    profiles: [identity]
+    image: quay.io/keycloak/keycloak:26.8.4@sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165
+    command: ["start-dev", "--import-realm", "--hostname=http://identity:8080"]
+    volumes:
+      - ./synthetic-realm.json:/opt/keycloak/data/import/synthetic-realm.json:ro
+    mem_limit: 1g
+  n8n3:
+    <<: *workflow
+    profiles: [v3]
+    image: docker.n8n.io/n8nio/n8n:3.7.6@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4
+  n8n2:
+    <<: *workflow
+    profiles: [v2]
+    image: docker.n8n.io/n8nio/n8n:2.50.20@sha256:3c9a1d50887db9e6b4ba90cc68528c92ec0bf13527be0ad9ef3220434e456899
+  storage:
+    <<: *lab
+    profiles: [storage]
+    image: trustops-t1-minio:9e49d5e
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: Minio.Dockerfile
+    secrets: [minio_password]
+    environment:
+      MINIO_ROOT_USER: synthetic-storage-admin
+      MINIO_ROOT_PASSWORD_FILE: /run/secrets/minio_password
+      MINIO_BROWSER: "off"
+      HOME: /tmp
+    tmpfs:
+      - /data:uid=10001,gid=10001
+      - /tmp:uid=10001,gid=10001
+    command: ["server", "/data"]
+    mem_limit: 768m
+  updater:
+    profiles: [update]
+    networks: [update]
+    image: clamav/clamav:1.5.5_base@sha256:ee425afd8686954aa1cb6588d92d38ede7b26323e8a1c16b4a9fa1d05032463a
+    entrypoint: ["freshclam"]
+    command: ["--stdout"]
+    volumes: ["signatures:/var/lib/clamav"]
+  scanner:
+    <<: *lab
+    profiles: [scan]
+    image: clamav/clamav:1.5.5_base@sha256:ee425afd8686954aa1cb6588d92d38ede7b26323e8a1c16b4a9fa1d05032463a
+    entrypoint: ["/bin/sh", "/scan.sh"]
+    volumes:
+      - signatures:/var/lib/clamav:ro
+      - ./scan.sh:/scan.sh:ro
+    mem_limit: 2500m
+

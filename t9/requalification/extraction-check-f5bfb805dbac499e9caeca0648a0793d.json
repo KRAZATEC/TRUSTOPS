@@ -1,0 +1,26 @@
+{
+  "target": "extraction-check",
+  "round": 1,
+  "utc": "2026-12-27T03:52:15.2798778Z",
+  "seconds": 110.87,
+  "command": "docker build --target extraction-check --progress=plain --output=type=cacheonly --no-cache-filter extraction-check --build-arg T5_REALTIME=1 -f t3/Dockerfile .",
+  "exit": 1,
+  "canaryDetected": false,
+  "passed": false,
+  "checks": [
+    "#59 8.366 T6 migration round trip PASS",
+    "#59 10.74 MinIO checksum rejection, signed conditional header and anonymous read denial PASS",
+    "#59 13.43 Role gates, forged fields, storage pinning, rollback and 20 confirmations PASS",
+    "#59 17.30 R1 signed WF-01 handoff, 20 duplicate deliveries, single durable job and lost response PASS",
+    "#59 17.84 V1 replacement role matrix, acknowledgement, stale pointer and supersession PASS",
+    "#59 19.72 V2 missing/null, duplicate generations, delete marker, checksum, size and swapped bytes PASS",
+    "#59 20.46 Versioning gate, receipt replay without storage and revoked uploader PASS",
+    "#59 21.00 R2 redispatch and single acceptance after timeout PASS",
+    "#59 51.51 ClamAV private INSTREAM PASS 28222@1798266426 1.326",
+    "#59 57.52 T7 signed lease, private GET, ClamAV, isolated parser, atomic publication, WF-02 PASS",
+    "#59 64.08 T7 NO_TEXT, active-content quarantine, failed observations and zero partial publication PASS",
+    "#59 94.54 Traceback (most recent call last):",
+    "#59 94.62   File \"/work/test_intake.py\", line 462, in <module>",
+    "ERROR: failed to build: failed to solve: process \"/bin/sh -c sh check.sh\" did not complete successfully: exit code: 1"
+  ]
+}

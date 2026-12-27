@@ -1,0 +1,32 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 19.91kB 0.1s done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/trustops-clamav:review
+#2 DONE 0.3s
+
+#3 [fresh 1/2] FROM docker.io/library/trustops-clamav:review@sha256:8e0b690811a4f46285def9329ca2a0c814fc2294b852a31364fd6f9ec5333027
+#3 resolve docker.io/library/trustops-clamav:review@sha256:8e0b690811a4f46285def9329ca2a0c814fc2294b852a31364fd6f9ec5333027 0.1s done
+#3 DONE 0.1s
+
+#3 [fresh 1/2] FROM docker.io/library/trustops-clamav:review@sha256:8e0b690811a4f46285def9329ca2a0c814fc2294b852a31364fd6f9ec5333027
+#3 CACHED
+
+#4 [fresh 2/2] RUN freshclam --stdout
+#4 5.014 ClamAV update process started at Sun Dec 27 07:14:55 2026
+#4 5.084 daily database available for download (remote version: 28223)
+#4 9.352 Testing database: '/var/lib/clamav/tmp.ba19b4e826/daily.cvd' ...
+#4 75.30 Database test passed.
+#4 75.35 daily.cvd updated (version: 28223, sigs: 355842, f-level: 90, builder: svc.clamav-publisher)
+#4 75.36 main database available for download (remote version: 63)
+#4 100.3 Testing database: '/var/lib/clamav/tmp.ba19b4e826/main.cvd' ...
+#4 118.9 Database test passed.
+#4 119.0 main.cvd updated (version: 63, sigs: 3287027, f-level: 90, builder: tomjudge)
+#4 119.0 bytecode database available for download (remote version: 339)
+#4 119.5 Testing database: '/var/lib/clamav/tmp.ba19b4e826/bytecode.cvd' ...
+#4 119.7 Database test passed.
+#4 119.7 bytecode.cvd updated (version: 339, sigs: 80, f-level: 90, builder: nrandolp)
+#4 119.8 WARNING: Clamd was NOT notified: Can't connect to clamd through /tmp/clamd.sock: No such file or directory
+#4 DONE 120.3s

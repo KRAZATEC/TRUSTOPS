@@ -1,0 +1,19 @@
+{
+  "target": "identity-check",
+  "round": 1,
+  "utc": "2026-12-27T03:19:26.9385887Z",
+  "seconds": 14.35,
+  "command": "docker build --target identity-check --progress=plain --output=type=cacheonly --no-cache-filter identity-check --build-arg T5_REALTIME=1 -f t3/Dockerfile .",
+  "exit": 0,
+  "canaryDetected": false,
+  "passed": true,
+  "checks": [
+    "#24 7.433 Bootstrap PASS, 2 organizations, 9 identities, 10 memberships, 8 single-winner invitation races",
+    "#24 7.565 D1 PASS",
+    "#24 9.822 D2 PASS, 100 cycles",
+    "#24 9.841 D3 PASS, T2 references",
+    "#24 9.941 D4 PASS, T2 scope",
+    "#24 10.03 D5 PASS",
+    "#24 10.11 D6 PASS"
+  ]
+}

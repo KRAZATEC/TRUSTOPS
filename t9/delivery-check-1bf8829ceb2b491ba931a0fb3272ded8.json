@@ -1,0 +1,25 @@
+{
+  "target": "delivery-check",
+  "round": 2,
+  "utc": "2026-12-26T18:46:20.4135501Z",
+  "seconds": 169.41,
+  "command": "docker build --target delivery-check --progress=plain --output=type=cacheonly --no-cache-filter delivery-check --build-arg T5_REALTIME=1 -f t3/Dockerfile .",
+  "exit": 0,
+  "canaryDetected": false,
+  "passed": true,
+  "checks": [
+    "#29 0.326 WF-16 safe projection and routing PASS",
+    "#29 11.34 T5 migration round trip PASS",
+    "#29 12.78 R5 wrong tenant, unknown version, wrong claim and deleted binding denied PASS",
+    "#29 13.33 Confirmation rollback, 20 parallel confirmations and deliveries, binding and lost response PASS",
+    "#29 14.03 Lease binding, expiry, reclaim, monotonic fence and exactly-once publication PASS",
+    "#29 15.52 WF-16 separate budgets, jitter, Retry-After, signed operator scope and replay race PASS",
+    "#29 16.51 Permission denial, operator pause and terminal malware quarantine PASS",
+    "#29 17.17 Supersession before and after acceptance, stale result and two-slot concurrency PASS",
+    "#29 17.46 Tenant-aware foreign keys, forced RLS, no raw runtime reads and definer checks PASS",
+    "#29 17.62 6fd7306b-95d9-453c-ab78-fd82dfe65632  failed                4       0      0  SCANNER_UNAVAILABLE    -",
+    "#29 17.63 Dispatcher commit boundary, signed envelope, response cap, WF-16 alert view and request limits PASS",
+    "#29 17.73 Paused cycle preserves budget and superseded completion replays receipt only PASS",
+    "#29 139.9 Wall-clock dispatch recovery 30.58s and lease recovery 121.97s PASS"
+  ]
+}

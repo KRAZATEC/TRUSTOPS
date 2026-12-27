@@ -1,0 +1,25 @@
+{
+  "target": "extraction-check",
+  "round": 2,
+  "utc": "2026-12-27T07:22:33.1354964Z",
+  "seconds": 269.69,
+  "command": "docker build --build-arg LAB_CLAMAV=trustops-clamav:review --build-arg LAB_MINIO=trustops-minio:review --build-arg T9_RESTRICTED=1 --target extraction-check --progress=plain --output=type=cacheonly --no-cache-filter extraction-check --build-arg T5_REALTIME=1 -f t3/Dockerfile .",
+  "exit": 0,
+  "canaryDetected": false,
+  "passed": true,
+  "checks": [
+    "#51 28.01 T6 migration round trip PASS",
+    "#51 55.77 MinIO checksum rejection, signed conditional header and anonymous read denial PASS",
+    "#51 62.71 Role gates, forged fields, storage pinning, rollback and 20 confirmations PASS",
+    "#51 69.80 R1 signed WF-01 handoff, 20 duplicate deliveries, single durable job and lost response PASS",
+    "#51 71.95 V1 replacement role matrix, acknowledgement, stale pointer and supersession PASS",
+    "#51 75.88 V2 missing/null, duplicate generations, delete marker, checksum, size and swapped bytes PASS",
+    "#51 76.53 Versioning gate, receipt replay without storage and revoked uploader PASS",
+    "#51 76.96 R2 redispatch and single acceptance after timeout PASS",
+    "#51 179.8 ClamAV private INSTREAM PASS 28223@1798352728 2.054",
+    "#51 187.4 T7 signed lease, private GET, ClamAV, isolated parser, atomic publication, WF-02 PASS",
+    "#51 202.1 T7 NO_TEXT, active-content quarantine, failed observations and zero partial publication PASS"
+  ],
+  "image": "sha256:0b3a27eb44ce1f9966fccc759ec79b694f81606e5d03bda2d3c4f2927362bba3",
+  "scanner": "sha256:8e0b690811a4f46285def9329ca2a0c814fc2294b852a31364fd6f9ec5333027"
+}

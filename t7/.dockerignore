@@ -1,0 +1,4 @@
+*
+!*.py
+!*.lock
+!clamd.conf

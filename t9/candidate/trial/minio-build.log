@@ -1,0 +1,222 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Remediation.Dockerfile
+#1 transferring dockerfile: 42B 0.1s
+#1 transferring dockerfile: 2.48kB 0.3s done
+#1 DONE 0.3s
+
+#2 [internal] load metadata for docker.io/library/golang:1.24.8-bookworm@sha256:4ed690d6649d63c312b99a6120025ec79ce3b542968a37da53d6236c7c61a848
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/golang:1.27.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 32B 0.0s
+#4 transferring context: 61B 0.0s done
+#4 DONE 0.1s
+
+#5 [builder 1/3] FROM docker.io/library/golang:1.24.8-bookworm@sha256:4ed690d6649d63c312b99a6120025ec79ce3b542968a37da53d6236c7c61a848
+#5 resolve docker.io/library/golang:1.24.8-bookworm@sha256:4ed690d6649d63c312b99a6120025ec79ce3b542968a37da53d6236c7c61a848
+#5 resolve docker.io/library/golang:1.24.8-bookworm@sha256:4ed690d6649d63c312b99a6120025ec79ce3b542968a37da53d6236c7c61a848 0.1s done
+#5 DONE 0.1s
+
+#6 [patched 1/6] FROM docker.io/library/golang:1.27.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34
+#6 resolve docker.io/library/golang:1.27.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 0.1s done
+#6 DONE 0.1s
+
+#7 [patched 2/6] WORKDIR /src
+#7 CACHED
+
+#8 [builder 2/3] WORKDIR /src
+#8 CACHED
+
+#9 [patched 3/6] COPY --from=builder /src/ ./
+#9 CACHED
+
+#10 [builder 3/3] RUN git init . && git remote add origin https://github.com/minio/minio.git &&     git fetch --depth=1 origin refs/tags/RELEASE.2025-10-15T17-29-55Z &&     git checkout --detach FETCH_HEAD &&     test "$(git rev-parse HEAD)" = 9e49d5e7a648f00e26f2246f4dc28e6b07f8c84a &&     go build -mod=readonly -trimpath -ldflags="$(go run buildscripts/gen-ldflags.go)" -o /minio . &&     /minio --version
+#10 CACHED
+
+#11 [patched 4/6] RUN --mount=type=cache,target=/go/pkg/mod,from=builder,source=/go/pkg/mod,id=minio-review go get github.com/apache/thrift@v0.24.0 github.com/buger/jsonparser@v1.1.2 github.com/go-jose/go-jose/v4@v4.1.6 github.com/klauspost/compress@v1.20.2 github.com/rabbitmq/amqp091-go@v1.13.0 golang.org/x/net@v0.64.0 google.golang.org/grpc@v1.83.2 && go mod tidy && go mod verify
+#11 7.609 go: downloading github.com/apache/thrift v0.24.0
+#11 7.612 go: downloading github.com/buger/jsonparser v1.1.2
+#11 8.573 go: downloading github.com/go-jose/go-jose/v4 v4.1.6
+#11 8.835 go: downloading github.com/klauspost/compress v1.20.2
+#11 10.30 go: downloading github.com/rabbitmq/amqp091-go v1.13.0
+#11 10.60 go: downloading golang.org/x/net v0.64.0
+#11 11.41 go: downloading google.golang.org/grpc v1.83.2
+#11 21.39 go: downloading google.golang.org/protobuf v1.36.11
+#11 22.68 go: downloading golang.org/x/sys v0.50.0
+#11 23.69 go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20260526163538-3dc84a4a5aaa
+#11 23.74 go: downloading google.golang.org/genproto v0.0.0-20260128011058-8636f8732409
+#11 24.81 go: downloading golang.org/x/text v0.44.0
+#11 32.69 go: downloading cel.dev/expr v0.25.2
+#11 32.69 go: downloading cloud.google.com/go v0.121.6
+#11 32.87 go: downloading cloud.google.com/go/auth v0.18.2
+#11 32.91 go: downloading cloud.google.com/go/compute/metadata v0.9.0
+#11 33.04 go: downloading cloud.google.com/go/iam v1.5.3
+#11 33.10 go: downloading cloud.google.com/go/logging v1.13.1
+#11 33.19 go: downloading cloud.google.com/go/longrunning v0.8.0
+#11 33.72 go: downloading cloud.google.com/go/monitoring v1.24.3
+#11 33.96 go: downloading cloud.google.com/go/storage v1.56.0
+#11 34.01 go: downloading cloud.google.com/go/trace v1.11.7
+#11 34.13 go: downloading github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.33.0
+#11 34.33 go: downloading github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric v0.53.0
+#11 34.38 go: downloading github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/cloudmock v0.53.0
+#11 34.60 go: downloading github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping v0.53.0
+#11 34.63 go: downloading github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2
+#11 34.69 go: downloading github.com/envoyproxy/go-control-plane v0.14.0
+#11 34.82 go: downloading github.com/envoyproxy/go-control-plane/envoy v1.37.0
+#11 35.40 go: downloading github.com/envoyproxy/protoc-gen-validate v1.3.3
+#11 35.50 go: downloading github.com/go-logr/logr v1.4.3
+#11 35.77 go: downloading github.com/googleapis/enterprise-certificate-proxy v0.3.11
+#11 35.81 go: downloading github.com/googleapis/gax-go/v2 v2.17.0
+#11 35.82 go: downloading github.com/rogpeppe/go-internal v1.14.1
+#11 35.87 go: downloading github.com/spiffe/go-spiffe/v2 v2.7.0
+#11 35.97 go: downloading github.com/stretchr/testify v1.11.1
+#11 36.30 go: downloading go.opentelemetry.io/auto/sdk v1.2.1
+#11 36.34 go: downloading go.opentelemetry.io/contrib/detectors/gcp v1.44.0
+#11 36.37 go: downloading go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.61.0
+#11 36.39 go: downloading go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.61.0
+#11 36.40 go: downloading go.opentelemetry.io/otel v1.44.0
+#11 36.44 go: downloading go.opentelemetry.io/otel/exporters/stdout/stdoutmetric v1.36.0
+#11 36.99 go: downloading go.opentelemetry.io/otel/metric v1.44.0
+#11 37.05 go: downloading go.opentelemetry.io/otel/sdk v1.44.0
+#11 37.14 go: downloading go.opentelemetry.io/otel/sdk/metric v1.44.0
+#11 37.22 go: downloading go.opentelemetry.io/otel/trace v1.44.0
+#11 37.24 go: downloading golang.org/x/crypto v0.60.0
+#11 37.30 go: downloading golang.org/x/mod v0.42.0
+#11 37.55 go: downloading golang.org/x/oauth2 v0.36.0
+#11 37.62 go: downloading golang.org/x/sync v0.25.0
+#11 37.63 go: downloading golang.org/x/term v0.48.0
+#11 37.66 go: downloading golang.org/x/time v0.14.0
+#11 37.67 go: downloading golang.org/x/tools v0.52.0
+#11 37.69 go: downloading google.golang.org/api v0.264.0
+#11 38.40 go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20260526163538-3dc84a4a5aaa
+#11 47.80 go: upgraded go 1.24.0 => 1.26.0
+#11 47.80 go: removed toolchain go1.24.8
+#11 47.80 go: upgraded cel.dev/expr v0.23.1 => v0.25.2
+#11 47.80 go: upgraded cloud.google.com/go v0.120.1 => v0.121.6
+#11 47.80 go: upgraded cloud.google.com/go/auth v0.16.0 => v0.18.2
+#11 47.80 go: upgraded cloud.google.com/go/compute/metadata v0.6.0 => v0.9.0
+#11 47.80 go: upgraded cloud.google.com/go/iam v1.5.2 => v1.5.3
+#11 47.80 go: upgraded cloud.google.com/go/monitoring v1.24.2 => v1.24.3
+#11 47.80 go: upgraded cloud.google.com/go/storage v1.52.0 => v1.56.0
+#11 47.80 go: upgraded github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.27.0 => v1.33.0
+#11 47.80 go: upgraded github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric v0.51.0 => v0.53.0
+#11 47.80 go: upgraded github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping v0.51.0 => v0.53.0
+#11 47.80 go: upgraded github.com/apache/thrift v0.21.0 => v0.24.0
+#11 47.80 go: upgraded github.com/buger/jsonparser v1.1.1 => v1.1.2
+#11 47.80 go: upgraded github.com/cncf/xds/go v0.0.0-20250326154945-ae57f3c0d45f => v0.0.0-20260202195803-dba9d589def2
+#11 47.80 go: upgraded github.com/envoyproxy/go-control-plane/envoy v1.32.4 => v1.37.0
+#11 47.80 go: upgraded github.com/envoyproxy/protoc-gen-validate v1.2.1 => v1.3.3
+#11 47.80 go: upgraded github.com/go-jose/go-jose/v4 v4.1.0 => v4.1.6
+#11 47.80 go: upgraded github.com/go-logr/logr v1.4.2 => v1.4.3
+#11 47.80 go: upgraded github.com/googleapis/enterprise-certificate-proxy v0.3.6 => v0.3.11
+#11 47.80 go: upgraded github.com/googleapis/gax-go/v2 v2.14.1 => v2.17.0
+#11 47.80 go: upgraded github.com/klauspost/compress v1.18.0 => v1.20.2
+#11 47.80 go: upgraded github.com/rabbitmq/amqp091-go v1.10.0 => v1.13.0
+#11 47.80 go: upgraded github.com/spiffe/go-spiffe/v2 v2.5.0 => v2.7.0
+#11 47.80 go: upgraded go.opentelemetry.io/auto/sdk v1.1.0 => v1.2.1
+#11 47.80 go: upgraded go.opentelemetry.io/contrib/detectors/gcp v1.35.0 => v1.44.0
+#11 47.80 go: upgraded go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.60.0 => v0.61.0
+#11 47.80 go: upgraded go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.60.0 => v0.61.0
+#11 47.80 go: upgraded go.opentelemetry.io/otel v1.35.0 => v1.44.0
+#11 47.80 go: upgraded go.opentelemetry.io/otel/metric v1.35.0 => v1.44.0
+#11 47.80 go: upgraded go.opentelemetry.io/otel/sdk v1.35.0 => v1.44.0
+#11 47.80 go: upgraded go.opentelemetry.io/otel/sdk/metric v1.35.0 => v1.44.0
+#11 47.80 go: upgraded go.opentelemetry.io/otel/trace v1.35.0 => v1.44.0
+#11 47.80 go: upgraded golang.org/x/crypto v0.37.0 => v0.60.0
+#11 47.80 go: upgraded golang.org/x/mod v0.24.0 => v0.42.0
+#11 47.80 go: upgraded golang.org/x/net v0.39.0 => v0.64.0
+#11 47.80 go: upgraded golang.org/x/oauth2 v0.29.0 => v0.36.0
+#11 47.80 go: upgraded golang.org/x/sync v0.13.0 => v0.25.0
+#11 47.80 go: upgraded golang.org/x/sys v0.32.0 => v0.50.0
+#11 47.80 go: upgraded golang.org/x/term v0.31.0 => v0.48.0
+#11 47.80 go: upgraded golang.org/x/text v0.24.0 => v0.44.0
+#11 47.80 go: upgraded golang.org/x/time v0.11.0 => v0.14.0
+#11 47.80 go: upgraded golang.org/x/tools v0.32.0 => v0.52.0
+#11 47.80 go: upgraded google.golang.org/api v0.230.0 => v0.264.0
+#11 47.80 go: upgraded google.golang.org/genproto v0.0.0-20250422160041-2d3770c4ea7f => v0.0.0-20260128011058-8636f8732409
+#11 47.80 go: upgraded google.golang.org/genproto/googleapis/api v0.0.0-20250422160041-2d3770c4ea7f => v0.0.0-20260526163538-3dc84a4a5aaa
+#11 47.80 go: upgraded google.golang.org/genproto/googleapis/rpc v0.0.0-20250422160041-2d3770c4ea7f => v0.0.0-20260526163538-3dc84a4a5aaa
+#11 47.80 go: upgraded google.golang.org/grpc v1.72.0 => v1.83.2
+#11 47.80 go: upgraded google.golang.org/protobuf v1.36.6 => v1.36.11
+#11 65.52 go: downloading github.com/nats-io/nats-server/v2 v2.11.1
+#11 74.73 go: downloading github.com/google/go-cmp v0.7.0
+#11 75.99 go: downloading github.com/Azure/azure-sdk-for-go/sdk/azidentity/cache v0.3.2
+#11 76.25 go: downloading github.com/redis/go-redis/v9 v9.7.3
+#11 78.30 go: downloading github.com/gorilla/mux v1.8.1
+#11 78.66 go: downloading github.com/lufia/plan9stats v0.0.0-20250317134145-8bc96cf8fc35
+#11 78.69 go: downloading github.com/power-devops/perfstat v0.0.0-20240221224432-82ca36839d55
+#11 78.77 go: downloading github.com/shoenig/go-m1cpu v0.1.6
+#11 78.96 go: downloading github.com/yusufpapurcu/wmi v1.2.4
+#11 79.34 go: downloading github.com/zeebo/assert v1.3.0
+#11 80.10 go: downloading gopkg.in/check.v1 v1.0.0-20201130134442-10cb98267c6c
+#11 80.91 go: downloading go.uber.org/goleak v1.3.0
+#11 81.51 go: downloading github.com/fortytw2/leaktest v1.3.0
+#11 81.68 go: downloading github.com/nats-io/nats-streaming-server v0.24.6
+#11 81.75 go: downloading github.com/nats-io/jwt/v2 v2.7.4
+#11 83.67 go: downloading go.opentelemetry.io/otel/metric/x v0.66.0
+#11 85.78 go: downloading github.com/AzureAD/microsoft-authentication-extensions-for-go/cache v0.1.1
+#11 86.52 go: downloading github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2
+#11 86.53 go: downloading github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/storage/armstorage v1.8.0
+#11 86.75 go: downloading github.com/dgryski/go-rendezvous v0.0.0-20200823014737-9f7001d12a5f
+#11 89.13 go: downloading github.com/decred/dcrd/dcrec/secp256k1/v4 v4.4.0
+#11 89.17 go: downloading github.com/shoenig/test v0.6.4
+#11 89.27 go: downloading github.com/go-ole/go-ole v1.3.0
+#11 89.57 go: downloading github.com/kr/pretty v0.3.1
+#11 89.73 go: downloading github.com/alexbrainman/sspi v0.0.0-20231016080023-1a75b4708caa
+#11 90.07 go: downloading github.com/jcmturner/goidentity/v6 v6.0.1
+#11 90.08 go: downloading github.com/google/go-tpm v0.9.3
+#11 90.99 go: downloading github.com/antithesishq/antithesis-sdk-go v0.4.3-default-no-op
+#11 90.99 go: downloading github.com/hashicorp/go-hclog v1.6.3
+#11 91.07 go: downloading github.com/hashicorp/go-msgpack v1.1.5
+#11 91.20 go: downloading github.com/hashicorp/raft v1.3.9
+#11 91.41 go: downloading go.etcd.io/bbolt v1.3.6
+#11 91.78 go: downloading github.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10
+#11 92.11 go: downloading github.com/google/martian/v3 v3.3.3
+#11 92.30 go: downloading github.com/keybase/go-keychain v0.0.1
+#11 92.36 go: downloading github.com/charmbracelet/x/exp/golden v0.0.0-20240815200342-61de596daa2b
+#11 92.88 go: downloading github.com/erikgeiser/coninput v0.0.0-20211004153227-1c3628e74d0f
+#11 92.91 go: downloading github.com/mattn/go-localereader v0.0.1
+#11 93.15 go: downloading github.com/segmentio/asm v1.2.0
+#11 93.30 go: downloading github.com/kr/text v0.2.0
+#11 93.66 go: downloading github.com/armon/go-metrics v0.4.1
+#11 93.78 go: downloading github.com/envoyproxy/go-control-plane/ratelimit v0.1.0
+#11 94.18 go: downloading gonum.org/v1/gonum v0.17.0
+#11 94.38 go: downloading github.com/aymanbagabas/go-udiff v0.2.0
+#11 94.83 go: downloading github.com/hashicorp/go-immutable-radix v1.3.1
+#11 95.00 go: downloading github.com/hashicorp/golang-lru v1.0.2
+#11 165.5 all modules verified
+#11 DONE 166.8s
+
+#12 [patched 5/6] RUN <<'PATCH' (set -eu...)
+#12 DONE 2.6s
+
+#13 [patched 6/6] RUN --mount=type=cache,target=/go/pkg/mod,from=builder,source=/go/pkg/mod,id=minio-review --mount=type=cache,target=/root/.cache/go-build,id=review-build go build -mod=readonly -trimpath -ldflags="$(go run buildscripts/gen-ldflags.go)" -o /minio . && /minio --version && sha256sum /minio go.mod go.sum
+#13 671.9 minio version DEVELOPMENT.2025-10-15T17-29-55Z (commit-id=9e49d5e7a648f00e26f2246f4dc28e6b07f8c84a)
+#13 671.9 Runtime: go1.27.4 linux/amd64
+#13 671.9 License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+#13 671.9 Copyright: 2015-2025 MinIO, Inc.
+#13 673.2 c3c2b26e95606eb3a68ec256586872e6f211914016e4be2a746e3dc860668c25  /minio
+#13 673.2 7fc57285f7a6f56f86534c5be0926e8fe654547231f0e8347e94cd33d1a1859c  go.mod
+#13 673.2 f49d771217969097f34b721584adf52a03f78090d49e0cd9e9a4f3d27579c969  go.sum
+#13 DONE 674.8s
+
+#14 [stage-2 1/1] COPY --from=patched /minio /minio
+#14 DONE 1.3s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 16.9s done
+#15 exporting manifest sha256:bc14165844c26a53bc9282eb87f7a9a0a7d59903506956e94d6d0af10821535e 0.1s done
+#15 exporting config sha256:9dadc61ad913c0ae31390888ff346082ec57824c47c5fafe7c6ee2e97fdb7067 0.0s done
+#15 exporting attestation manifest sha256:7e45b12dfbeb73f13fe71e7edd19260459d0e0e174efed464df0bab0fe34421b
+#15 exporting attestation manifest sha256:7e45b12dfbeb73f13fe71e7edd19260459d0e0e174efed464df0bab0fe34421b 0.1s done
+#15 exporting manifest list sha256:42a04c68aca1b6220626a26dff303bba3cfb843fbb9d6e5433a1398f904cf0c8 0.1s done
+#15 naming to docker.io/library/trustops-minio:review
+#15 naming to docker.io/library/trustops-minio:review 0.1s done
+#15 unpacking to docker.io/library/trustops-minio:review
+#15 unpacking to docker.io/library/trustops-minio:review 6.7s done
+#15 DONE 25.3s

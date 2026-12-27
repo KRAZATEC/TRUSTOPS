@@ -1,0 +1,22 @@
+{
+  "target": "evidence-check",
+  "round": 2,
+  "utc": "2026-12-26T18:41:57.5808084Z",
+  "seconds": 20.57,
+  "command": "docker build --target evidence-check --progress=plain --output=type=cacheonly --no-cache-filter evidence-check --build-arg T5_REALTIME=1 -f t3/Dockerfile .",
+  "exit": 0,
+  "canaryDetected": false,
+  "passed": true,
+  "checks": [
+    "#23 8.641 T4 migration round trip PASS",
+    "#23 9.686 Confirmation x20, one version/item/state, rollback before and after publication PASS",
+    "#23 10.23 Limits, Unicode blankness, exact chunks, stale revision and concurrent decisions PASS",
+    "#23 11.03 B maximum scalar count and 1000 chunks, role switching and decision replay PASS",
+    "#23 11.64 Composite keys, delayed checks, warning, replacement race and three-version history PASS",
+    "#23 12.18 Restricted NO_TEXT and quarantine with zero publication PASS",
+    "#23 12.94 Date gates, terminal sessions, retries and publication vs supersession PASS",
+    "#23 15.97 D1/D2 ten forced RLS tables, private columns, 100 single-connection cycles PASS",
+    "#23 16.02 D4-D6 T4 privilege checks, temporary-name collisions, definer inventory and index paths PASS",
+    "#23 16.23 Revoked uploader, guarded publication, terminal failure and append-only privileges PASS"
+  ]
+}

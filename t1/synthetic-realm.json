@@ -1,0 +1,36 @@
+{
+  "realm": "synthetic",
+  "enabled": true,
+  "registrationAllowed": false,
+  "sslRequired": "none",
+  "smtpServer": {
+    "host": "mail",
+    "port": "1025",
+    "from": "identity@example.invalid"
+  },
+  "requiredActions": [
+    {
+      "alias": "CONFIGURE_TOTP",
+      "name": "Configure OTP",
+      "providerId": "CONFIGURE_TOTP",
+      "enabled": true,
+      "defaultAction": true,
+      "priority": 10
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "trustops-t1",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://synthetic-client:8080/auth/callback"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ]
+}

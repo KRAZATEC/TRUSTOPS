@@ -1,0 +1,98 @@
+{
+  "name": "WF-01 · Document intake",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "nodes": [
+    {
+      "id": "ae463ce4-ae92-4798-8d23-4a21218eec6d",
+      "name": "Private intake",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "33f5607b-c8f9-40fe-81c1-8147fc07a56a",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "trustops-upload-v1",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      }
+    },
+    {
+      "id": "7bbc6aec-587b-4418-9aba-e0194f454c0a",
+      "name": "Validate and hand off",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const event = $input.first().json.body;\nconst ids = ['document_id','organization_id','event_id','correlation_id','resource_id'];\nconst fields = [...ids,'event_type','resource_type','occurred_at','workflow','workflow_version'];\nif (!event || Object.keys(event).length !== fields.length || !fields.every(f=>typeof event[f]==='string')\n  || ids.some(f=>!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(event[f]))\n  || !Number.isFinite(Date.parse(event.occurred_at))\n  || event.workflow!=='WF-01' || event.workflow_version!=='1'\n  || event.event_type!=='document.uploaded.v1' || event.resource_type!=='document_version') {\n  throw new Error('INVALID_ENVELOPE');\n}\nreturn [{json:{event_id:event.event_id,workflow:event.workflow,workflow_version:event.workflow_version,execution_id:String($execution.id)}}];"
+      }
+    },
+    {
+      "id": "26aa9fc0-14a6-4a28-bec7-6fa2e16f734e",
+      "name": "Accept processing job",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://workflow:9444/internal/v1/jobs/document-processing",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 7000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Private intake": {
+      "main": [
+        [
+          {
+            "node": "Validate and hand off",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate and hand off": {
+      "main": [
+        [
+          {
+            "node": "Accept processing job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

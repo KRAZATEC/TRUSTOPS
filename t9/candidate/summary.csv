@@ -1,0 +1,8 @@
+"component","candidate","total","critical","high","coverage","file"
+"storage","True","6","2","4","gobinary","t9/candidate/services/storage.json"
+"postgres","True","0","0","0","alpine","t9/candidate/services/postgres.json"
+"clamav","True","0","0","0","alpine","t9/candidate/services/clamav.json"
+"mail","True","0","0","0","alpine+gobinary","t9/candidate/services/mail.json"
+"keycloak","False","63","0","1","redhat+jar","t9/requalification/services/keycloak.json"
+"n8n2","False","32","0","11","alpine+node-pkg+cargo","t9/requalification/services/n8n2.json"
+"n8n3","False","29","0","9","alpine+node-pkg+cargo+cargo","t9/requalification/services/n8n3.json"

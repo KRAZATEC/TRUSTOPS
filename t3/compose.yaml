@@ -1,0 +1,70 @@
+name: trustops-t3
+networks:
+  lab:
+    internal: true
+volumes:
+  pgkeys:
+  apikeys:
+  db:
+  realm:
+x-migration: &migration
+  build:
+    context: ..
+    dockerfile: t3/Dockerfile
+    target: migrate
+  environment:
+    CLIENT_DIR: /client
+  volumes:
+    - pgkeys:/run/secrets
+    - apikeys:/client
+  networks: [lab]
+services:
+  initialize:
+    <<: *migration
+    command: ["python","setup_lab.py","init"]
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg18@sha256:38681dc6eaf55308e2a4c6de392d131652dcfac70e1263e35cd9b5ea3fe39782
+    networks: [lab]
+    depends_on:
+      initialize: {condition: service_completed_successfully}
+    volumes:
+      - pgkeys:/run/secrets:ro
+      - db:/var/lib/postgresql
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
+      POSTGRES_DB: synthetic
+    healthcheck:
+      test: ["CMD","pg_isready","-h","127.0.0.1","-U","postgres","-d","synthetic"]
+      interval: 3s
+      retries: 40
+  migrate:
+    <<: *migration
+    depends_on:
+      postgres: {condition: service_healthy}
+  mail:
+    image: axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
+    networks: [lab]
+    ports: ["127.0.0.1:8025:8025"]
+  identity:
+    build:
+      context: .
+      dockerfile: Identity.Dockerfile
+    command: ["start-dev","--import-realm","--hostname=http://localhost:8180"]
+    volumes: ["realm:/opt/keycloak/data/h2"]
+    networks: [lab]
+    depends_on: [mail]
+    ports: ["127.0.0.1:8180:8080"]
+    stop_grace_period: 90s
+  workspace:
+    build:
+      context: ..
+      dockerfile: t3/Dockerfile
+      target: runtime
+    networks: [lab]
+    volumes: ["apikeys:/run/secrets:ro"]
+    ports: ["127.0.0.1:8443:8443"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      identity: {condition: service_started}
+      mail: {condition: service_started}
+    security_opt: ["no-new-privileges:true"]

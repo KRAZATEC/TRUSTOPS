@@ -1,0 +1,24 @@
+{
+  "target": "lifecycle-check",
+  "round": 1,
+  "utc": "2026-12-26T18:34:32.0584006Z",
+  "seconds": 27.38,
+  "command": "docker build --target lifecycle-check --progress=plain --output=type=cacheonly --no-cache-filter lifecycle-check --build-arg T5_REALTIME=1 -f t3/Dockerfile .",
+  "exit": 0,
+  "canaryDetected": false,
+  "passed": true,
+  "checks": [
+    "#27 6.070 T4 migration round trip PASS",
+    "#27 6.864 Confirmation x20, one version/item/state, rollback before and after publication PASS",
+    "#27 7.316 Limits, Unicode blankness, exact chunks, stale revision and concurrent decisions PASS",
+    "#27 8.021 B maximum scalar count and 1000 chunks, role switching and decision replay PASS",
+    "#27 8.528 Composite keys, delayed checks, warning, replacement race and three-version history PASS",
+    "#27 9.100 Restricted NO_TEXT and quarantine with zero publication PASS",
+    "#27 10.55 Date gates, terminal sessions, retries and publication vs supersession PASS",
+    "#27 17.44 D1/D2 ten forced RLS tables, private columns, 100 single-connection cycles PASS",
+    "#27 17.51 D4-D6 T4 privilege checks, temporary-name collisions, definer inventory and index paths PASS",
+    "#27 17.69 Revoked uploader, guarded publication, terminal failure and append-only privileges PASS",
+    "#27 20.64 PDF-14 7.0.1 NO_TEXT, rejected, superseded, purge and restore read/decision gates PASS",
+    "#27 22.91 PDF-14 7.4.2 NO_TEXT, rejected, superseded, purge and restore read/decision gates PASS"
+  ]
+}

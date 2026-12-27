@@ -1,0 +1,19 @@
+{
+  "target": "storage-check",
+  "round": 1,
+  "utc": "2026-12-27T06:40:47.1465724Z",
+  "seconds": 222.47,
+  "command": "docker build --build-arg LAB_MINIO=trustops-minio:review --build-arg T9_RESTRICTED=1 --target storage-check --progress=plain --output=type=cacheonly --no-cache-filter storage-check --build-arg T5_REALTIME=1 -f t3/Dockerfile .",
+  "exit": 1,
+  "canaryDetected": false,
+  "passed": false,
+  "checks": [
+    "#34 129.9 T6 migration round trip PASS",
+    "#34 147.9 Traceback (most recent call last):",
+    "#34 147.9   File \"/work/test_intake.py\", line 222, in <module>",
+    "#34 147.9   File \"/work/drill.py\", line 28, in scoped_reader",
+    "#34 147.9 botocore.exceptions.ClientError: An error occurred (403) when calling the PutObject operation: Forbidden",
+    "ERROR: failed to build: failed to solve: process \"/bin/sh -c mkdir /scratch/db /scratch/storage && ln -s /scratch/db /tmp/db && sh check.sh\" did not complete successfully: exit code: 1"
+  ],
+  "image": "sha256:890a488257845801880e427823a9c0cb45cb3f479b63f3205be253cbeaf60a60"
+}
