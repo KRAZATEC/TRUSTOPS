@@ -1,5 +1,7 @@
 # TRUSTOPS
 
+[Project audit](docs/PROJECT_STATUS.md) · [Full roadmap](docs/PRODUCT_ROADMAP.md) · [Implementation backlog](docs/IMPLEMENTATION_BACKLOG.md)
+
 **Private PDF evidence intake and review** · Milestone 1 · **Release on hold**
 
 [Run the workspace](#run-the-workspace) · [Follow a PDF](#follow-a-pdf) · [Explore the code](#explore-the-code) · [Review the evidence](#review-the-evidence)
