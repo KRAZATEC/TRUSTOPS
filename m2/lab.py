@@ -1,5 +1,7 @@
 """Offline fixture server. No network listener outside the BuildKit namespace."""
 import json
+from contextvars import ContextVar
+from psycopg import sql
 import secrets
 import subprocess
 from threading import Thread
@@ -17,7 +19,9 @@ from preview import preview,measure
 from workbook import COLUMNS
 
 app=FastAPI(docs_url=None,redoc_url=None,openapi_url=None)
-token=secrets.token_hex(32)
+sessions={secrets.token_hex(32):s for s in ("owner","admin","outsider")}
+subject=ContextVar("subject")
+password=secrets.token_hex(32)
 org=uuid4()
 fixtures={"xlsx":xlsx(),"csv":b'ID,Question,Category,Answer\n1,Is encryption required?,Privacy,\n',
           "pdf":pdf(("Are backups encrypted? How often?","Is MFA required?"))}
@@ -31,6 +35,9 @@ def category(text):
     return next((k for k,v in taxonomy.items() if any(w in text.lower() for w in v.split("|"))),"Unclassified")
 
 def connect():
+    return psycopg.connect(dbname="synthetic",user="survey_session",password=password)
+
+def bootstrap():
     return psycopg.connect(dbname="synthetic",user="postgres",
         password=Path("/run/secrets/pg_password").read_text().strip())
 
@@ -40,12 +47,14 @@ def require(ok):
 
 @app.middleware("http")
 async def auth(request,call):
-    if request.headers.get("host")!="127.0.0.1:8765" or not secrets.compare_digest(request.cookies.get("lab",""),token):
+    actor=sessions.get(request.cookies.get("lab",""))
+    if request.headers.get("host")!="127.0.0.1:8765" or not actor:
         from fastapi.responses import Response
         return Response(status_code=403)
     if request.method=="POST" and request.headers.get("origin")!="http://127.0.0.1:8765":
         from fastapi.responses import Response
         return Response(status_code=403)
+    subject.set(actor)
     return await call(request)
 
 @app.get("/")
@@ -60,7 +69,7 @@ def sample(kind:str):
 
 def scoped(db):
     db.execute("set local role survey_lab")
-    for key,val in (("org",str(org)),("issuer","fixture"),("subject","owner")):
+    for key,val in (("org",str(org)),("issuer","fixture"),("subject",subject.get())):
         db.execute("select set_config(%s,%s,true)",("trust."+key,val))
 
 @app.get("/forms")
@@ -77,11 +86,11 @@ def view(db,f):
     items=db.execute("select items from survey.layouts where org=%s and form=%s and job=%s order by rev desc limit 1",(org,f,job)).fetchone()
     originals={}
     base=[]
-    for q,body,loc,cat,resp in db.execute("""select id,original,locator,category,response from survey.questions q
+    for q,body,loc,cat,resp,required,instructions,options in db.execute("""select id,original,locator,category,response,required,instructions,options from survey.questions q
         join survey.revisions r on (q.org,q.job,q.id)=(r.org,r.job,r.question)
         where q.org=%s and q.job=%s and r.n=1 order by ordinal""",(org,job)):
         originals[str(q)]=dict(text=body,locator=loc)
-        base.append(dict(id=str(q),sources=[str(q)],text=body,category=cat,response=resp,excluded=False,status="needs_review",options=[]))
+        base.append(dict(id=str(q),sources=[str(q)],text=body,category=cat,response=resp,excluded=False,status="needs_review",required=required,instructions=instructions,options=options))
     pairs=db.execute("""select d.a,d.b from survey.duplicates d left join survey.dispositions s using(org,job,a,b)
         where d.org=%s and d.job=%s and s.decision is null""",(org,job)).fetchall()
     history=db.execute("select rev,action,at,actor from survey.events where org=%s and form=%s order by rev",(org,f)).fetchall()
@@ -89,7 +98,7 @@ def view(db,f):
     decisions=db.execute("select a,b,decision,reason from survey.dispositions where org=%s and job=%s",(org,job)).fetchall()
     categories=db.execute("""select distinct x->>'category' from survey.layouts l,
         lateral jsonb_array_elements(l.items) x where l.org=%s order by 1 limit 100""",(org,)).fetchall()
-    return dict(id=f,title=title,phase=phase,rev=rev,items=items[0] if items else base,originals=originals,
+    return dict(actor=subject.get(),id=f,title=title,phase=phase,rev=rev,items=items[0] if items else base,originals=originals,
                 categories=[c for c, in categories if c],suggestions={key:category(v["text"]) for key,v in originals.items()},
                 pairs=pairs,history=history,formats=formats,snapshots=dict(snapshots),decisions=decisions)
 
@@ -113,10 +122,11 @@ def generate(kind,sheet,columns,form):
         require(original.strip() and len(original)<=8192)
         loc=dict(page=row["row"],start=row["start"],end=row["end"]) if kind=="pdf" else dict(
             sheet=previews[kind]["sheets"][sheet-1]["name"],row=row["row"],column=COLUMNS.index(text)+1,cell=text+str(row["row"]))
+        loc.update(external_id=cells.get(columns["id"],""),prior_answer=cells.get(columns["answer"],""))
         questions.append(dict(id=str(uuid5(form,json.dumps(loc,sort_keys=True))),text=original,source=row["row"] if kind=="pdf" else sheet,
             locator=loc,category=cells.get(columns.get("category"),"") or category(original),
             instructions=cells.get(columns.get("context"),""),response="unknown",required=False,
-            options=[],confidence=0 if kind=="pdf" else 1,uncertain=True))
+            options=cells.get(columns["options"],"").splitlines(),confidence=0 if kind=="pdf" else 1,uncertain=True))
     require(1<=len(questions)<=100)
     return questions
 
@@ -189,7 +199,9 @@ def write(data:dict):
                     require(len(options)<=50 and all(0<len(o)<=100 for o in options))
                     if data["response"] in ("multiple","single","custom"):
                         require(options)
-                    item.update(text=data["text"],category=data["category"],response=data["response"],options=options,
+                    require(type(data["required"]) is bool and isinstance(data["instructions"],str) and len(data["instructions"])<=2048)
+                    require(isinstance(data["text"],str) and 0<len(data["text"].strip())<=8192)
+                    item.update(required=data["required"],instructions=data["instructions"],text=data["text"],category=data["category"],response=data["response"],options=options,
                                 status="needs_review" if data["response"]=="unknown" else "reviewed")
                 else:
                     raise HTTPException(422)
@@ -200,17 +212,54 @@ def write(data:dict):
     except psycopg.Error:
         raise HTTPException(409,"Revision conflict or invalid change") from None
 
+import workflow
+
+@app.get("/review/{f}")
+def queue(f:UUID):
+    with connect() as db:
+        scoped(db)
+        return workflow.context(db,org,f,view)
+
+@app.post("/review/{f}")
+def act(f:UUID,data:dict):
+    try:
+        with connect() as db:
+            scoped(db)
+            return workflow.command(db,org,f,view,data)
+    except (ValueError,TypeError,KeyError,AttributeError):
+        raise HTTPException(422) from None
+
 if __name__=="__main__":
     # Only generated fixtures are admitted. Use controlled scan observations.
     previews={k:preview(v,k,lambda s:dict(**measure(s),verdict="clean")) for k,v in fixtures.items()}
-    with connect() as db:
+    with bootstrap() as db:
+        db.execute(sql.SQL("create role survey_session login password {} in role survey_lab").format(sql.Literal(password)))
         db.execute("insert into trust.organizations(id,name,slug,timezone) values(%s,'Lab','lab','UTC')",(org,))
         db.execute("insert into trust.users(issuer,subject,email,display_name) values('fixture','owner','owner@example.invalid','Owner')")
         db.execute("insert into trust.memberships(org,user_id,role) select %s,id,'owner' from trust.users where issuer='fixture'",(org,))
+        db.execute("insert into trust.users(issuer,subject,email,display_name) values('fixture','admin','admin@example.invalid','Admin')")
+        db.execute("insert into trust.memberships(org,user_id,role) select %s,id,'security_admin' from trust.users where issuer='fixture' and subject='admin'",(org,))
+        import retrieval
+        db.execute(Path("assurance.sql").read_text())
+        retrieval.seed(db,org)
+        other=uuid4()
+        db.execute("insert into trust.organizations(id,name,slug,timezone) values(%s,'Other','other','UTC')",(other,))
+        retrieval.record(db,other,"foreign","AC-1",retrieval.MFA)
+    subject.set("owner")
+    with connect() as db:
+        scoped(db)
+        retrieval.evaluate(db,org)
+        import provider
+        provider.evaluate()
+        assert not retrieval.search(db,other,"MFA")
+    subject.set("outsider")
+    with connect() as db:
+        scoped(db)
+        assert not retrieval.search(db,org,"MFA")
     server=uvicorn.Server(uvicorn.Config(app,host="127.0.0.1",port=8765,access_log=False))
     Thread(target=server.run,daemon=True).start()
     for _ in range(100):
         if server.started:
             break
         time.sleep(.1)
-    subprocess.run(["node","browser.cjs"],input=token,text=True,check=True,timeout=120)
+    subprocess.run(["node","browser.cjs"],input=json.dumps(list(sessions)),text=True,check=True,timeout=120)

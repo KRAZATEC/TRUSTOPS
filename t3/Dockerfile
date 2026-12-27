@@ -373,6 +373,7 @@ RUN --network=none python -B policy_check.py
 FROM browser-base AS questionnaire-browser
 COPY --from=candidates /opt/7.4.2 /opt/7.4.2
 COPY m2/008_questionnaire.* migrations/versions/
+COPY m2/assurance.sql ./
 COPY t7/parse_pdf.py t7/runner.py t7/fixtures.py m2/*.py m2/*.html m2/*.cjs ./
 RUN --network=none --mount=type=tmpfs,target=/tmp <<'CHECK'
 set -eu

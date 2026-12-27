@@ -100,10 +100,11 @@ function review(d){
  for(let id of q.sources)el(box,'p','Original · '+JSON.stringify(d.originals[id].locator)+' · '+d.originals[id].text)
  let text=field(box,'Question text',q.text,null,'textarea'),grid=el(box,'div',undefined,'grid')
  let cat=field(grid,'Category',q.category),response=field(grid,'Response',q.response,d.formats),options=field(grid,'Options (one per line)',q.options.join('\n'),null,'textarea')
+ let required=field(grid,'Required',q.required?'Yes':'No',['No','Yes']),instructions=field(grid,'Instructions',q.instructions||'',null,'textarea')
  cat.setAttribute('list','taxonomy')
  el(box,'small','Suggested category · '+q.sources.map(id=>d.suggestions[id]).join(', '))
- if(locked){for(let e of [text,cat,response,options])e.disabled=true;return}
- button(box,'Save correction',()=>write('edit',{index,text:text.value,category:cat.value,response:response.value,options:options.value}),'primary')
+ if(locked){for(let e of [text,cat,response,options,required,instructions])e.disabled=true;return}
+ button(box,'Save correction',()=>write('edit',{index,required:required.value==="Yes",instructions:instructions.value,text:text.value,category:cat.value,response:response.value,options:options.value}),'primary')
  button(box,q.excluded?'Include':'Exclude',()=>write('exclude',{index}))
  if(index)button(box,'Move up',()=>write('move',{index}))
  if(index+1<d.items.length)button(box,'Merge next',()=>write('merge',{index}))
