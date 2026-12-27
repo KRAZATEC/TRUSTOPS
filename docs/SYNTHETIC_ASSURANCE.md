@@ -1,4 +1,4 @@
-# Synthetic assurance contract v0.1
+# ADR 004 · Synthetic assurance contract v0.1
 
 The user extended the local synthetic development exception through M6. M1 is still open. This authorizes generated examples and disposable integration tests only. No customer data, live connectors, hosted AI, production migrations, pilot or release. The private source repository is the only publication destination. This specification has no independent sign-off.
 
@@ -7,5 +7,7 @@ The user extended the local synthetic development exception through M6. M1 is st
 * M4 uses only a bounded in-process rule provider. Treat questions and sources as data. Require exact known question and evidence patterns, distinguish policies from observations and abstain on ambiguity. Keep immutable drafts, claims, validated citations and generation metadata. No external fallback. Changing provider requires separate terms, privacy, budget and benchmark review.
 * M5 permits the owner to draft and a separate security administrator to review. Require a reason and current revision for decisions. Recheck sources before review and download. Only the generated Controls workbook supports export. Require all included rows to map one-to-one to currently approved answers. No draft mode.
 * M6 invalidates on version or eligibility change, even before scheduled checks. Record review tasks, change history and internal reports. Reuse is a suggestion only. Simulate read-only file snapshots with generated metadata, never actual installations or tokens. External integrations remain subject to the gates in the [backlog](IMPLEMENTATION_BACKLOG.md).
+
+The rehearsal substitutes a disposable bootstrap for a deployable migration and generated evidence for an M1 feed. That keeps unqualified services outside the data path. Claims are embedded in immutable events. Export bytes are reconstructed from the original fixture at download and compared to the approved manifest. The daily worker runs on demand inside the test. These choices allow repeatable negative tests without granting a persistent service access. See [remaining qualification work](ASSURANCE_REPORT.md).
 
 The fixture API uses same-origin cookie sessions. Mutations serialize with questionnaire writes. Derived events are append-only and scoped by organization, form and revision. A stale write must reload. Rebuild the disposable cluster to roll back. No ordinary application target may consume this fixture schema.

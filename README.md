@@ -4,7 +4,26 @@
 
 [Synthetic questionnaire lab](docs/m2/STAGE_REPORT.md) · [M2.1 contract](docs/m2/v0.1.md) · [Exception scope](docs/m2/REVIEW.md)
 
-**Private PDF evidence intake and review** · Milestone 1 · **Release on hold**
+**Release on hold** · Synthetic development through M6 · [Rehearsal results and gaps](docs/ASSURANCE_REPORT.md)
+
+<details>
+<summary>Run the questionnaire and assurance rehearsal</summary>
+
+From the repository root with Linux amd64 Docker and BuildKit, run the following targets. Dependencies may need downloading. Each test step runs with networking disabled.
+
+```sh
+docker build --target questionnaire-check --progress plain --output type=cacheonly -f t3/Dockerfile .
+docker build --target questionnaire-formats --progress plain --output type=cacheonly -f t3/Dockerfile .
+docker build --target questionnaire-browser --progress plain --output type=cacheonly -f t3/Dockerfile .
+```
+
+The final target drives Chromium against a temporary FastAPI and PostgreSQL instance. It imports generated files, validates citations, separates author and reviewer, checks an XLSX download, then changes a source and checks both questionnaires. It exits without exposing a port. Add `--no-cache-filter questionnaire-browser` to the final build to repeat a cached rehearsal.
+
+[Session and data boundaries](docs/SYNTHETIC_ASSURANCE.md) · [Browser scenarios](m2/browser.cjs) · [Review commands](m2/workflow.py) · [Daily worker](m2/jobs.py)
+
+</details>
+
+**Private PDF evidence intake and review** · Milestone 1
 
 [Run the workspace](#run-the-workspace) · [Follow a PDF](#follow-a-pdf) · [Explore the code](#explore-the-code) · [Review the evidence](#review-the-evidence)
 

@@ -2,7 +2,7 @@
 
 Following the request for approval of v0.1 at f8301f8, the founder replied “go ahead”. This authorizes the written contract for synthetic persistence. The founder then explicitly authorized M2.3–M2.8 for local synthetic development after M2.2 passes.
 
-The founder authorized M2.1 and M2.2 synthetic development in this conversation. Approval of the [written proposal](v0.1.md) is tracked separately. T0, T1, production, customer processing and M3 onward remain outside this exception. No independent sign-off is recorded.
+The founder authorized M2.1 and M2.2 synthetic development in this conversation. Approval of the [written proposal](v0.1.md) is tracked separately. The later [synthetic development authorization](../SYNTHETIC_ASSURANCE.md) extends through M6. Production and customer processing remain prohibited. No independent sign-off is recorded.
 
 ## Contract review
 
@@ -14,4 +14,3 @@ The founder authorized M2.1 and M2.2 synthetic development in this conversation.
 | [v0.5 architecture](../v0.5/02_TRUSTOPS_ARCHITECTURE.md) and brief §16 | Public routes stay under /api/v1. Future service writes under /internal/v1 require audience, operation, organization and resource binding. Use UUIDs, UTC ISO-8601 times, opaque cursors, stable error codes, request IDs and v1 event envelopes with immutable event IDs. Breaking changes require a parallel version and migration window. | No deployed route, worker grant or event consumer in this slice. |
 
 The numeric format limits are proposals for fixture design. The lab only records metadata. File validation, actual object preservation and scanner integration need later tests. The earlier evidence review rules cannot authorize an answer or questionnaire export.
-

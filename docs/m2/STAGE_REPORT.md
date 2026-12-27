@@ -95,4 +95,4 @@ EVIDENCE:
 - [Browser assertions](../../m2/browser.cjs) covered denied anonymous access, equivalent and changed import replays, stale edits, seven retained layout snapshots, duplicate reason, archive/restore and horizontal overflow at 375 px. [Database assertions](../../m2/check.py) cover separate tenant and concurrency cases.
 
 NEXT STAGE:
-- Close the remaining M2 integration and review gaps. The exception ends at M2.8. M3–M6 and production processing have no recorded exception.
+- Close the remaining M2 integration and review gaps. The subsequent [assurance rehearsal](../ASSURANCE_REPORT.md) records the wider synthetic authorization through M6, the replacement of privileged HTTP database access and follow-up tests. Production processing remains prohibited.

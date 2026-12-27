@@ -572,4 +572,3 @@ For each connector:
 - Generate an assurance report with reproducible data cut-off.
 
 **M6 exit gate:** Continuous assurance is operationally reliable, evidence changes are traceable, stale answers cannot be exported, integrations are least-privilege and read-only, and no automated certification/remediation claim is made.
-
