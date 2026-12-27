@@ -2,6 +2,7 @@
 import base64
 import binascii
 import hashlib
+import json
 import os
 import re
 from datetime import datetime, timezone
@@ -34,25 +35,46 @@ def origin():
 
 
 class Store:
-    def __init__(self,client,bucket):
+    def __init__(self,client,bucket,policy_hash=None):
         self.client=client
         self.bucket=bucket
+        self.policy_hash=policy_hash
 
     @classmethod
     def configured(cls):
         if not origin() or os.getenv("INTAKE_QUALIFIED")!="yes":
             raise HTTPException(503)
         secrets=Path("/run/secrets")
+        lab=(os.getenv("INTAKE_PROFILE")=="synthetic" and
+             origin()=="https://localhost:9000" and os.getenv("INTAKE_BUCKET")=="synthetic-intake")
+        policy_hash=None
+        if not lab:
+            if os.getenv("INTAKE_PROFILE")!="s3":
+                raise HTTPException(503)
+            policy_hash=(secrets/"intake_policy_sha256").read_text().strip()
+            if not re.fullmatch("[0-9a-f]{64}",policy_hash):
+                raise HTTPException(503)
         client=boto3.client("s3",endpoint_url=origin(),region_name=os.getenv("INTAKE_REGION","us-east-1"),
             aws_access_key_id=(secrets/"intake_access").read_text().strip(),
             aws_secret_access_key=(secrets/"intake_secret").read_text().strip(),
             verify=os.getenv("INTAKE_CA") or True,config=Config(signature_version="s3v4",
             s3={"addressing_style":"path"},connect_timeout=2,read_timeout=3,retries={"total_max_attempts":1}))
-        return cls(client,os.environ["INTAKE_BUCKET"])
+        return cls(client,os.environ["INTAKE_BUCKET"],policy_hash)
 
     def gate(self):
         if self.client.get_bucket_versioning(Bucket=self.bucket).get("Status")!="Enabled":
             raise HTTPException(503)
+        if self.policy_hash is not None:
+            try:
+                raw=self.client.get_bucket_policy(Bucket=self.bucket)["Policy"]
+                policy=json.loads(raw,object_pairs_hook=unique_fields)
+                if not isinstance(policy,dict) or not policy.get("Statement"):
+                    raise ValueError
+                canonical=json.dumps(policy,sort_keys=True,separators=(",",":"),allow_nan=False)
+                if hashlib.sha256(canonical.encode()).hexdigest()!=self.policy_hash:
+                    raise ValueError
+            except (ValueError,TypeError,KeyError,RecursionError,ClientError,BotoCoreError,OSError):
+                raise HTTPException(503) from None
 
     def grant(self,row):
         self.gate()
@@ -127,6 +149,13 @@ class Store:
         require(self.generation(key)==generation)
         self.gate()
         return generation,length,digest.digest()
+
+
+def unique_fields(pairs):
+    fields=dict(pairs)
+    if len(fields)!=len(pairs):
+        raise ValueError
+    return fields
 
 
 def store_call(fn,*args):

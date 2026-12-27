@@ -9,7 +9,7 @@ import hashlib
 import logging
 import os
 import smtplib
-from contextlib import contextmanager
+from contextlib import asynccontextmanager, contextmanager
 from email.message import EmailMessage
 from pathlib import Path
 from typing import Literal
@@ -27,7 +27,15 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 import auth
 
-app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+@asynccontextmanager
+async def lifespan(application):
+    if os.getenv("INTAKE_QUALIFIED")=="yes":
+        provider=storage.store_call(storage.Store.configured)
+        await asyncio.to_thread(storage.store_call,provider.gate)
+    yield
+
+
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None,lifespan=lifespan)
 api = APIRouter(prefix="/api/v1")
 api.add_api_route("/auth/login", auth.login, methods=["GET"])
 api.add_api_route("/auth/logout", auth.logout, methods=["POST"])

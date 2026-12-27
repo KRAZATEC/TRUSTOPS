@@ -346,6 +346,9 @@ RUN TRIVY_SKIP_JAVA_DB_UPDATE=false trivy image --download-java-db-only
 RUN --network=none --mount=from=identity,target=/target trivy rootfs --list-all-pkgs=false -o /keycloak.json /target
 FROM scratch AS service-reports
 COPY --from=scan-services /storage.json /mail.json /postgres.json /clamav.json /n8n3.json /n8n2.json /keycloak.json /
+FROM runtime AS policy-check
+COPY t9/policy_check.py ./
+RUN --network=none python -B policy_check.py
 FROM testdeps AS verify
 ENV LD_LIBRARY_PATH=/usr/local/lib PGHOST=127.0.0.1 ORIGIN=https://localhost:8443
 WORKDIR /work

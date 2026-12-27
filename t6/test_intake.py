@@ -43,7 +43,7 @@ dispatcher,workflow=uuid4(),uuid4()
 os.environ.update(DISPATCHER_ID=str(dispatcher),WORKFLOW_ID=str(workflow),
     WF01_WEBHOOK="https://workflow.invalid/incoming",DELIVERY_URL="https://backend.invalid",
     INTAKE_ENDPOINT="https://localhost:9000",INTAKE_QUALIFIED="yes",INTAKE_BUCKET="synthetic-intake",
-    INTAKE_CA=str(root/"cert"))
+    INTAKE_CA=str(root/"cert"),INTAKE_PROFILE="synthetic")
 for name in ("workflow","dispatcher"):
     private=rsa.generate_private_key(public_exponent=65537,key_size=2048)
     (wf01.ROOT/(name+".pub")).write_bytes(private.public_key().public_bytes(

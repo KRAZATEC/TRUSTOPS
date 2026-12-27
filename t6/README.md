@@ -4,6 +4,10 @@ This extends the T3 workspace, T4 evidence model and T5 delivery service. It is 
 
 ## Verification
 
+When intake is enabled, the API checks storage at startup. Only the synthetic fixture uses `INTAKE_PROFILE=synthetic`, bucket `synthetic-intake` and endpoint `https://localhost:9000` together. All other enabled configurations require `INTAKE_PROFILE=s3` and a read-only `/run/secrets/intake_policy_sha256` containing the lowercase SHA-256 of the independently reviewed policy. Canonicalize the approved JSON with Python `json.dumps(policy, sort_keys=True, separators=(",",":"), allow_nan=False).encode()`. Never seed the expected value from an unreviewed live bucket. The runtime needs read access to policy and versioning status. Reject runtime administrative permissions during qualification.
+
+The check detects changed content, including array reordering. It cannot prove IAM effects, validate the original approval, monitor between requests or latch a drift incident. STOR-09 and STOR-10 remain open. Disabled workspaces have no startup dependency on storage.
+
 Run from the repository root in PowerShell with Docker Desktop running Linux containers. The first build needs network access for pinned dependencies. Verification runs in BuildKit with external networking disabled. Each check uses an empty database or isolated workflow directory and temporary credentials.
 
 ```powershell

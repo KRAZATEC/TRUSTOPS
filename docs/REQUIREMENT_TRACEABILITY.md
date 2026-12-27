@@ -47,6 +47,11 @@
 
 ## Additional acceptance cases
 
+- N8N-01 · [T6 candidate](../t6/candidate.cjs) and [T7 observer](../t7/observe.cjs). Combined webhook and status evidence pending.
+- N8N-02 · [T5 retries](../t5/test_delivery.py). Reproduce R1–R5 across both deployed versions.
+- N8N-03 · [Service scans](../t9/candidate/summary.csv). Editor, trace, upgrade and restore review open.
+- N8N-04 · [T1 manifest record](../t1/QUALIFICATION.md). Attestation and signed disposition pending.
+
 - PDF-01 · T7 and T8, retention open
 - PDF-02 · T7 and T8, retention open
 - PDF-03 · T7 and T8, retention open
