@@ -134,6 +134,8 @@ function queue(d,s){
   }
   queue(d,await api(url,opts))
  }
+ if(owner&&items.some(i=>!i.answer&&i.question.status==='reviewed'))button(root,'Queue missing drafts',()=>act('batch'))
+ button(root,'Refresh answers',async()=>queue(d,await api(url)))
  if(owner&&approved&&approved===items.length){
   button(root,'Prepare approved XLSX',()=>act('export'))
   if(s.history.at(-1)?.action==='export')button(root,'Download approved XLSX',()=>act('download'))
@@ -177,7 +179,7 @@ function queue(d,s){
    }
   }
   for(const r of sources){
-   let details=el(box,'details');el(details,'summary',r.id+' · page '+r.page+' · '+r.control+' · score '+r.score)
+   let details=el(box,'details');el(details,'summary',r.id+' · page '+r.page+' · '+r.control+' '+(s.labels[r.control]||'')+' · score '+r.score)
    el(details,'p',r.body);el(details,'small',r.kind+' · expires '+r.expires)
   }
   const suggestion=s.items[q.id].suggestion
@@ -190,7 +192,7 @@ function queue(d,s){
  }
  filter.onchange()
  const log=el(root,'details');el(log,'summary','Answer history')
- for(let h of s.history)el(log,'p',[h.seq,h.action,h.reason,h.actor,h.at,h.change?JSON.stringify(h.change):""].join(' · '))
+ for(let h of s.history)el(log,'p',[h.seq,h.action,h.reason,h.actor,h.at,h.text,h.change?JSON.stringify(h.change):""].join(' · '))
 }
 document.querySelector('#home').onclick=list;document.querySelector('#new').onclick=wizard;list()
 </script></html>

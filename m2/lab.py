@@ -98,9 +98,10 @@ def view(db,f):
     decisions=db.execute("select a,b,decision,reason from survey.dispositions where org=%s and job=%s",(org,job)).fetchall()
     categories=db.execute("""select distinct x->>'category' from survey.layouts l,
         lateral jsonb_array_elements(l.items) x where l.org=%s order by 1 limit 100""",(org,)).fetchall()
-    return dict(actor=subject.get(),id=f,title=title,phase=phase,rev=rev,items=items[0] if items else base,originals=originals,
+    allowed,labels=db.execute("select formats,labels from survey.policy where org=%s",(org,)).fetchone()
+    return dict(labels=labels,actor=subject.get(),id=f,title=title,phase=phase,rev=rev,items=items[0] if items else base,originals=originals,
                 categories=[c for c, in categories if c],suggestions={key:category(v["text"]) for key,v in originals.items()},
-                pairs=pairs,history=history,formats=formats,snapshots=dict(snapshots),decisions=decisions)
+                pairs=pairs,history=history,formats=allowed,snapshots=dict(snapshots),decisions=decisions)
 
 @app.get("/forms/{f}")
 def read(f:UUID):
@@ -141,6 +142,7 @@ def write(data:dict):
     try:
         with connect() as db:
             scoped(db)
+            db.execute("select pg_advisory_xact_lock(hashtextextended(%s,0))",(str(org),))
             f=UUID(data["id"])
             op=data["op"]
             revision=data["rev"]
@@ -173,7 +175,8 @@ def write(data:dict):
             elif op in ("archive","restore"):
                 change(op,{})
             else:
-                items=view(db,f)["items"]
+                current=view(db,f)
+                items=current["items"]
                 i=data["index"]
                 require(type(i)==int and 0<=i<len(items))
                 item=items[i]
@@ -194,7 +197,7 @@ def write(data:dict):
                     items.append(dict(id=str(uuid4()),sources=[],text=data["text"],category="Manual",
                                       response="unknown",options=[],status="needs_review",excluded=False))
                 elif op=="edit":
-                    require(data["response"] in formats and len(data["category"])<=128)
+                    require(data["response"] in current["formats"] and len(data["category"])<=128)
                     options=data["options"].splitlines()
                     require(len(options)<=50 and all(0<len(o)<=100 for o in options))
                     if data["response"] in ("multiple","single","custom"):
@@ -213,6 +216,13 @@ def write(data:dict):
         raise HTTPException(409,"Revision conflict or invalid change") from None
 
 import workflow
+import jobs
+from fastapi import BackgroundTasks
+
+def consume(f):
+    with connect() as db:
+        scoped(db)
+        jobs.tick(db,org,view,f,daily=False)
 
 @app.get("/review/{f}")
 def queue(f:UUID):
@@ -221,11 +231,15 @@ def queue(f:UUID):
         return workflow.context(db,org,f,view)
 
 @app.post("/review/{f}")
-def act(f:UUID,data:dict):
+def act(f:UUID,data:dict,background:BackgroundTasks):
     try:
         with connect() as db:
             scoped(db)
-            return workflow.command(db,org,f,view,data,fixtures["xlsx"])
+            require(data["action"]!="quota")
+            state=workflow.command(db,org,f,view,data,fixtures["xlsx"])
+        if data["action"]=="batch":
+            background.add_task(consume,f)
+        return state
     except (ValueError,TypeError,KeyError,AttributeError):
         raise HTTPException(422) from None
 
@@ -241,9 +255,11 @@ if __name__=="__main__":
         db.execute("insert into trust.memberships(org,user_id,role) select %s,id,'security_admin' from trust.users where issuer='fixture' and subject='admin'",(org,))
         import retrieval
         db.execute(Path("assurance.sql").read_text())
+        db.execute("insert into survey.policy values(%s,%s,%s,30)",(org,formats,Jsonb({"AC-1":"Access","DP-1":"Privacy","BC-1":"Continuity"})))
         retrieval.seed(db,org)
         other=uuid4()
         db.execute("insert into trust.organizations(id,name,slug,timezone) values(%s,'Other','other','UTC')",(other,))
+        db.execute("insert into survey.policy values(%s,array['unknown','text'],'{}',7)",(other,))
         retrieval.record(db,other,"foreign","AC-1",retrieval.MFA)
     subject.set("owner")
     with connect() as db:
@@ -251,10 +267,12 @@ if __name__=="__main__":
         retrieval.evaluate(db,org)
         import provider
         provider.evaluate()
+        assert db.execute("select formats from survey.policy").fetchall()==[(formats,)]
         assert not retrieval.search(db,other,"MFA")
     subject.set("outsider")
     with connect() as db:
         scoped(db)
+        assert not db.execute("select * from survey.policy").fetchall()
         assert not retrieval.search(db,org,"MFA")
     server=uvicorn.Server(uvicorn.Config(app,host="127.0.0.1",port=8765,access_log=False))
     Thread(target=server.run,daemon=True).start()
@@ -263,3 +281,11 @@ if __name__=="__main__":
             break
         time.sleep(.1)
     subprocess.run(["node","browser.cjs"],input=json.dumps(list(sessions)),text=True,check=True,timeout=120)
+    subject.set("owner")
+    def run_and_count():
+        jobs.daily_run(connect,scoped,org,view)
+        with connect() as db:
+            scoped(db)
+            return db.execute("select count(*) from survey.activity where action='monitor' and details->>'reason'='Synthetic worker'").fetchone()[0]
+    assert run_and_count()==run_and_count()>=2
+    print("Daily synthetic report tick and restart replay PASS")

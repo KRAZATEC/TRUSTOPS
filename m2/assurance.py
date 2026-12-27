@@ -23,7 +23,7 @@ def change(db,org,action):
     else:
         meta={k:meta[k] for k in ("repository","ref","path","commit","synced") if k in meta}
     record(db,org,"access","AC-1",MFA,state=new,version=version+1,metadata=meta,
-           days=0 if new=="expired" else 30)
+           days=0 if new=="expired" else None)
     return dict(source="access",previous=old,current=new,version=version+1,provenance=meta)
 
 def meaning(q):

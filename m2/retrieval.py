@@ -20,8 +20,10 @@ def controls(text):
 def vector(key):
     return str([int(c==key) for c in CONTROLS])
 
-def record(db,org,name,key,body,kind="observation",state="approved",days=30,
+def record(db,org,name,key,body,kind="observation",state="approved",days=None,
            sensitivity="internal",version=1,metadata=None):
+    if days is None:
+        days=db.execute("select review_days from survey.policy where org=%s",(org,)).fetchone()[0]
     now=datetime.now(timezone.utc)
     provenance=dict(parser="fixture-v1",taxonomy="v1",reason="generated label",
                     owner="owner",hash=sha256(body.encode()).hexdigest(),**(metadata or {}))

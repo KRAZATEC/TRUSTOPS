@@ -23,11 +23,14 @@ def context(db,org,f,view):
     member,role=db.execute("select member,trust.access(%s) from trust.discover() where org=%s",(org,org)).fetchone()
     history=[]
     answers={}
+    lineage={}
     for seq,actor,action,data,at,rev in db.execute("""select seq,actor,action,details,at,rev
         from survey.activity where org=%s and form=%s order by seq""",(org,f)):
         history.append(dict(seq=seq,actor=str(actor),action=action,at=at,rev=rev,
-                            reason=data["reason"],question=data.get("question"),change=data.get("change")))
+                            reason=data["reason"],question=data.get("question"),change=data.get("change"),
+                            text=data["answer"]["answer"] if rev==form["rev"] and "answer" in data else None))
         if rev==form["rev"] and "answer" in data:
+            lineage[seq]=data["answer"]["retrieval"]["sources"]
             answers[data["question"]]=dict(data["answer"],seq=seq)
     items={}
     for q in form["items"]:
@@ -38,9 +41,13 @@ def context(db,org,f,view):
         if answer and answer["retrieval"]["sources"]!=snapshot(rows):
             answer=dict(review="stale",seq=answer["seq"])
         items[q["id"]]=dict(question=q,answer=answer,sources=rows)
+    for event in history:
+        item=items.get(event["question"])
+        if not item or lineage.get(event["seq"])!=snapshot(item["sources"]):
+            event["text"]=None
     assurance.library(db,org,f,items)
     state=dict(form=f,rev=form["rev"],head=history[-1]["seq"] if history else 0,
-                actor=str(member),role=role,items=items,history=history)
+                actor=str(member),role=role,labels=form["labels"],items=items,history=history)
     assurance.dashboard(db,org,state)
     return state
 
@@ -60,7 +67,9 @@ def command(db,org,f,view,p,template):
     check(isinstance(reason,str) and 0<len(reason.strip())<=256,422)
     data=dict(reason=reason,policy="1",question=p.get("question"))
     item=state["items"].get(data["question"])
-    if action in ("sync","revoke","accept","expire"):
+    if action in ("batch","quota"):
+        check(state["role"]=="owner",403)
+    elif action in ("sync","revoke","accept","expire"):
         check(state["role"]==("security_admin" if action=="accept" else "owner"),403)
         data["change"]=assurance.change(db,org,action)
     elif action in ("monitor","complete"):
