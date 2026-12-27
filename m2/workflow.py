@@ -5,6 +5,7 @@ from uuid import UUID
 from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 from retrieval import search, snapshot
+import assurance
 from provider import draft
 from delivery import render
 from fastapi.responses import Response
@@ -25,7 +26,7 @@ def context(db,org,f,view):
     for seq,actor,action,data,at,rev in db.execute("""select seq,actor,action,details,at,rev
         from survey.activity where org=%s and form=%s order by seq""",(org,f)):
         history.append(dict(seq=seq,actor=str(actor),action=action,at=at,rev=rev,
-                            reason=data["reason"],question=data.get("question")))
+                            reason=data["reason"],question=data.get("question"),change=data.get("change")))
         if rev==form["rev"] and "answer" in data:
             answers[data["question"]]=dict(data["answer"],seq=seq)
     items={}
@@ -37,8 +38,11 @@ def context(db,org,f,view):
         if answer and answer["retrieval"]["sources"]!=snapshot(rows):
             answer=dict(review="stale",seq=answer["seq"])
         items[q["id"]]=dict(question=q,answer=answer,sources=rows)
-    return dict(form=f,rev=form["rev"],head=history[-1]["seq"] if history else 0,
+    assurance.library(db,org,f,items)
+    state=dict(form=f,rev=form["rev"],head=history[-1]["seq"] if history else 0,
                 actor=str(member),role=role,items=items,history=history)
+    assurance.dashboard(db,org,state)
+    return state
 
 def command(db,org,f,view,p,template):
     state=context(db,org,f,view)
@@ -56,7 +60,13 @@ def command(db,org,f,view,p,template):
     check(isinstance(reason,str) and 0<len(reason.strip())<=256,422)
     data=dict(reason=reason,policy="1",question=p.get("question"))
     item=state["items"].get(data["question"])
-    if action in ("export","download"):
+    if action in ("sync","revoke","accept","expire"):
+        check(state["role"]==("security_admin" if action=="accept" else "owner"),403)
+        data["change"]=assurance.change(db,org,action)
+    elif action in ("monitor","complete"):
+        check(state["role"]=="owner",403)
+        assurance.monitor(db,state,data,action)
+    elif action in ("export","download"):
         check(state["role"]=="owner",403)
         result,data["manifest"]=render(db,org,state,view(db,f),template)
         if action=="download":
@@ -80,14 +90,22 @@ def command(db,org,f,view,p,template):
         else:
             check(state["role"]=="security_admin" and actor!=old["author"],403)
             check(old["review"]=="draft")
+            if action=="request":
+                assurance.monitor(db,state,data,action)
             if action=="approve":
                 check(old["validated"]=="supported" and old["citations"])
             data["answer"]=dict(old,review="approved" if action=="approve" else action,
                                 revision=old["seq"],reviewer=actor)
-    elif action=="draft":
+    elif action in ("draft","reuse"):
         check(state["role"]=="owner",403)
         check(item and item["question"]["status"]=="reviewed")
         data["answer"]=dict(draft(item["question"],item["sources"],str(key)),author=actor)
+        if action=="reuse":
+            suggestion=item.get("suggestion")
+            check(suggestion and p["approval"]==suggestion["approval"])
+            answer=data["answer"]
+            check(answer["validated"]=="supported" and suggestion["text"] in (answer["answer"],answer["answer"]+"."))
+            answer.update(answer=suggestion["text"],prior=suggestion)
     else:
         raise HTTPException(422)
     db.execute("""insert into survey.activity(org,form,rev,operation,digest,actor,action,details)

@@ -138,6 +138,20 @@ function queue(d,s){
   button(root,'Prepare approved XLSX',()=>act('export'))
   if(s.history.at(-1)?.action==='export')button(root,'Download approved XLSX',()=>act('download'))
  }
+ const panel=el(root,'section')
+ el(panel,'h2','Evidence and tasks')
+ el(panel,'p',s.report.missing.length+' of '+s.report.total+' included questions need evidence review · '+s.report.open_tasks+' open tasks · '+s.report.overdue.length+' overdue')
+ for(const t of Object.values(s.tasks)){
+  el(panel,'p',s.items[t.question].question.text+' · '+t.owner+' · due '+t.due+' · '+t.reason)
+  if(owner)button(panel,'Complete request',()=>act('complete',t.question))
+ }
+ if(owner)button(panel,'Run review report',()=>act('monitor'))
+ if(s.last_report){
+  const report=el(panel,'details');el(report,'summary','Internal report · '+s.last_report.cutoff)
+  el(report,'pre',JSON.stringify(s.last_report,null,2))
+ }
+ const tools=el(panel,'details');el(tools,'summary','Simulate changes to the shared access source')
+ for(const op of owner?['sync','expire','revoke']:['accept'])button(tools,op,()=>act(op))
  const filter=field(root,'Review filter','All',['All','unreviewed','draft','approved','stale','supported','unsupported','partially_supported','conflicting','needs_review','request','reject','return','escalate'])
  let cards=el(root,'div')
  filter.onchange=()=>{
@@ -166,12 +180,17 @@ function queue(d,s){
    let details=el(box,'details');el(details,'summary',r.id+' · page '+r.page+' · '+r.control+' · score '+r.score)
    el(details,'p',r.body);el(details,'small',r.kind+' · expires '+r.expires)
   }
+  const suggestion=s.items[q.id].suggestion
+  if(owner&&suggestion){
+   el(box,'p','Prior approved answer · '+suggestion.text)
+   button(box,'Reuse as draft',()=>act('reuse',q.id,{approval:suggestion.approval}))
+  }
   if(owner&&q.status==='reviewed')button(box,a?'Regenerate':'Generate draft',()=>act('draft',q.id),'primary')
  }
  }
  filter.onchange()
  const log=el(root,'details');el(log,'summary','Answer history')
- for(let h of s.history)el(log,'p',[h.seq,h.action,h.reason,h.actor,h.at].join(' · '))
+ for(let h of s.history)el(log,'p',[h.seq,h.action,h.reason,h.actor,h.at,h.change?JSON.stringify(h.change):""].join(' · '))
 }
 document.querySelector('#home').onclick=list;document.querySelector('#new').onclick=wizard;list()
 </script></html>
