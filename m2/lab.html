@@ -77,6 +77,7 @@ function review(d){
  const write=(op,extra={})=>save({id:d.id,rev:d.rev,op,...extra}),locked=d.phase==='archived'
  el(root,'small',d.phase+' · revision '+d.rev)
  button(root,locked?'Restore':'Archive',()=>write(locked?'restore':'archive'))
+ if(!locked&&!d.pairs.length)button(root,'Answer review',async()=>queue(d,await api('/review/'+d.id)),'primary')
  let history=el(root,'details');el(history,'summary','Import and edit history')
  for(let [v,action,at,actor] of d.history){
   el(history,'p',v+' · '+action+' · '+at+' · '+actor)
@@ -112,6 +113,65 @@ function review(d){
  button(box,'Split saved text',()=>write('split',{index,cut:cut.value}))
  })
  if(!locked){let extra=field(root,'Manual question');button(root,'Add question',()=>write('add',{index:0,text:extra.value}))}
+}
+function queue(d,s){
+ start('Answer review')
+ const url='/review/'+d.id,owner=s.role==='owner'
+ const items=Object.values(s.items),approved=items.filter(i=>i.answer?.review==='approved').length
+ el(root,'small',s.role+' · '+approved+' of '+items.length+' included questions approved · revision '+s.rev)
+ button(root,'Question mapping',async()=>review(await api('/forms/'+d.id)))
+ const reason=field(root,'Action reason')
+ async function act(action,question,extra={}){
+  if(!reason.value.trim()){reason.focus();throw Error('Enter an action reason.')}
+  const data={action,question,form:d.id,head:s.head,rev:s.rev,reason:reason.value,operation:crypto.randomUUID(),...extra}
+  const opts={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}
+  if(action==='download'){
+   const r=await fetch(url,opts)
+   if(!r.ok)throw Error('Download expired or no longer approved.')
+   const a=document.createElement('a');a.download='approved.xlsx';a.href=URL.createObjectURL(await r.blob());a.click()
+   setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+   return queue(d,await api(url))
+  }
+  queue(d,await api(url,opts))
+ }
+ if(owner&&approved&&approved===items.length){
+  button(root,'Prepare approved XLSX',()=>act('export'))
+  if(s.history.at(-1)?.action==='export')button(root,'Download approved XLSX',()=>act('download'))
+ }
+ const filter=field(root,'Review filter','All',['All','unreviewed','draft','approved','stale','supported','unsupported','partially_supported','conflicting','needs_review','request','reject','return','escalate'])
+ let cards=el(root,'div')
+ filter.onchange=()=>{
+ cards.replaceChildren()
+ for(const {question:q,answer:a,sources} of items){
+  if(!['All',a?.review||'unreviewed',a?.validated].includes(filter.value))continue
+  const box=el(cards,'article')
+  el(box,'h2',q.text)
+  for(const id of q.sources)el(box,'p','Original · '+d.originals[id].text)
+  el(box,'small',[q.response,q.instructions,a?.review||q.status].filter(Boolean).join(' · '))
+  if(a?.validated){
+   el(box,'p','Provider · '+a.status+' / Validation · '+a.validated+' / Decision · '+a.review)
+   el(box,'p',a.answer||'Abstained')
+   el(box,'small',a.rationale)
+   for(const c of a.claims)el(box,'p',c.citation+' · '+c.text)
+   if(owner){
+    const edit=field(box,'Answer edit',a.answer,null,'textarea')
+    button(box,'Save answer',()=>act('edit',q.id,{text:edit.value}))
+   }else if(a.review==='draft'){
+    for(const op of ['approve','reject','request','return','escalate']){
+     if(op!=='approve'||a.validated==='supported')button(box,op,()=>act(op,q.id))
+    }
+   }
+  }
+  for(const r of sources){
+   let details=el(box,'details');el(details,'summary',r.id+' · page '+r.page+' · '+r.control+' · score '+r.score)
+   el(details,'p',r.body);el(details,'small',r.kind+' · expires '+r.expires)
+  }
+  if(owner&&q.status==='reviewed')button(box,a?'Regenerate':'Generate draft',()=>act('draft',q.id),'primary')
+ }
+ }
+ filter.onchange()
+ const log=el(root,'details');el(log,'summary','Answer history')
+ for(let h of s.history)el(log,'p',[h.seq,h.action,h.reason,h.actor,h.at].join(' · '))
 }
 document.querySelector('#home').onclick=list;document.querySelector('#new').onclick=wizard;list()
 </script></html>

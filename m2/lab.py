@@ -225,7 +225,7 @@ def act(f:UUID,data:dict):
     try:
         with connect() as db:
             scoped(db)
-            return workflow.command(db,org,f,view,data)
+            return workflow.command(db,org,f,view,data,fixtures["xlsx"])
     except (ValueError,TypeError,KeyError,AttributeError):
         raise HTTPException(422) from None
 
